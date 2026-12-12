@@ -807,7 +807,8 @@ footer img{margin-bottom:0}
 /* ===== FX 2 : fun & flat ===== */
 .wave{display:block;height:44px;margin:-1px 0;position:relative;z-index:3;line-height:0;pointer-events:none}
 .wave svg{width:100%;height:100%;display:block}
-.wave path{stroke:#000;stroke-width:3;vector-effect:non-scaling-stroke}
+.wave path.wf{stroke:none}.wave path.wl{stroke:#000;stroke-width:3;vector-effect:non-scaling-stroke}
+.wave svg{overflow:visible}
 @media (max-width:700px){.wave{height:26px}}
 /* hero floating flat shapes */
 .shp{position:absolute;pointer-events:none;transition:transform .25s ease-out;will-change:transform}
@@ -881,6 +882,54 @@ header.top .brand:active img{transform:scale(.85) rotate(-10deg)}
 .hero-bg{z-index:0}
 @media (max-width:1280px){.peek-ch,.peek-bub{display:none}}
 @media (max-width:700px){.badge-spin{display:none}.shp:nth-child(n+8){display:none}.shp{opacity:.7}}
+
+/* roulette bulbs: keep the ring of lights visible on every side */
+.slot{padding:40px 34px 36px !important}
+.slot:before{z-index:2;inset:8px !important}
+.slot>*{position:relative;z-index:1}
+@media (max-width:700px){.slot{padding:38px 28px 32px !important;gap:14px !important}}
+
+.slot:before{background:none !important;-webkit-mask:none !important;mask:none !important;padding:0 !important;inset:11px !important;border:7px dotted #FFE27A;border-radius:22px;opacity:1 !important;animation:bulbs2 .8s steps(1) infinite !important}
+@keyframes bulbs2{0%{border-color:#FFE27A}50%{border-color:#FF8FB8}}
+.slot.spin:before{animation-duration:.2s !important}
+
+/* ===== footer v3 ===== */
+footer .wrap{display:block}
+.fx-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:stretch;margin-bottom:40px}
+.fx-thanks{background:#fff;color:#111;border:3px solid #000;border-radius:26px;box-shadow:7px 7px 0 #000;padding:28px 30px;position:relative}
+.fx-thanks h3{color:#111;font-size:clamp(30px,3.4vw,44px);line-height:1.15;margin:4px 0 10px}
+.fx-thanks p{color:#5B6461;margin:0;font-weight:600}
+.fx-thanks .f-who{margin:18px 0 0}
+.fx-thanks .f-who img{background:#EAF7F1;border:2px solid #000}
+.fx-thanks .f-who small{color:#5B6461;opacity:1}
+.fx-btns{display:grid;gap:12px}
+.fx-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:#000;border:3px solid #000;border-radius:20px;box-shadow:5px 5px 0 #000;padding:18px 22px;transition:transform .15s,box-shadow .15s}
+.fx-btn b{font-size:19px;font-weight:800}.fx-btn small{font-weight:800;font-size:13px;background:#fff;border:2px solid #000;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fx-btn.y{background:#FFD54F}.fx-btn.m{background:#9BE3C6}.fx-btn.p{background:#FFC2D9}
+.fx-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+.fx-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.fx-h{font-size:20px;font-weight:800;color:#fff;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.fx-h:before{content:"";width:12px;height:12px;border-radius:50%;background:#FFD54F;border:2px solid #000}
+.fx-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px}
+.fx-parts a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#000;background:var(--pc);border:3px solid #000;border-radius:18px;box-shadow:4px 4px 0 #000;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.fx-parts a i{font-style:normal;font-size:12px;font-weight:800;align-self:flex-start;background:#000;color:#fff;border-radius:999px;padding:2px 10px}
+.fx-parts a b{font-size:17px;font-weight:800;line-height:1.3}
+.fx-parts a:hover{transform:translate(-2px,-3px) rotate(-1deg);box-shadow:6px 7px 0 #000}
+.fx-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:6px 4px 10px}
+.note{position:relative;background:var(--nc);color:#222;border:3px solid #000;border-radius:6px 6px 22px 6px;box-shadow:5px 5px 0 #000;padding:22px 18px 18px;transform:rotate(var(--r));font-size:15px;line-height:1.55;font-weight:600;transition:transform .2s}
+.note b{display:block;font-size:17px;font-weight:800;margin-bottom:4px;color:#000}
+.note .pin{position:absolute;top:-11px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#E23B3B;border:3px solid #000}
+.note:hover{transform:rotate(0) translateY(-4px)}
+footer .f-grid,footer .f-txt,footer .f-col{display:none}
+@media (max-width:960px){.fx-hero{grid-template-columns:1fr}.fx-btns{grid-template-columns:repeat(3,1fr)}.fx-btn{flex-direction:column;align-items:flex-start;padding:14px}.fx-parts{grid-template-columns:1fr 1fr}.fx-notes{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .fx-thanks{padding:22px 20px;border-radius:20px;box-shadow:5px 5px 0 #000}
+  .fx-btns{gap:8px}.fx-btn{padding:12px 10px;border-radius:16px;box-shadow:3px 3px 0 #000;gap:6px}.fx-btn b{font-size:14px}.fx-btn small{font-size:10.5px;padding:2px 7px}
+  .fx-hero{margin-bottom:30px}
+  .fx-parts{gap:10px;margin-bottom:30px}.fx-parts a{padding:12px;border-radius:14px}.fx-parts a b{font-size:14px}
+  .fx-notes{gap:18px}.note{font-size:14px}
+  .fx-h{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -1041,23 +1090,32 @@ header.top .brand:active img{transform:scale(.85) rotate(-10deg)}
 </main>
 
 <footer>
-  <div class="wrap f-grid">
-    <div class="f-txt">
-      <span class="f-badge">THANK YOU</span>
-      <h3>함께해 주셔서 감사합니다!</h3>
-      <p>마이클 AI 업무도구 연수 · 학급운영 파트</p>
-      <div class="f-who"><img src="char-logo_light.png" alt=""><span><b>월촌중학교 김재현</b><small>학급운영 파트 강사</small></span></div>
-      <div class="f-btns"><a class="f-btn y" href="https://mycl.io" target="_blank" rel="noopener">마이클 바로가기 ↗</a><a class="f-btn" href="#map">도구 지도 다시 보기</a><a class="f-btn" href="#top">맨 위로 ↑</a></div>
+  <div class="wrap">
+    <div class="fx-hero">
+      <div class="fx-thanks">
+        <span class="f-badge">THANK YOU</span>
+        <h3>함께해 주셔서<br>감사합니다!</h3>
+        <p>마이클 AI 업무도구 연수 · 학급운영 파트</p>
+        <div class="f-who"><img src="char-logo.png" alt=""><span><b>월촌중학교 김재현</b><small>학급운영 파트 강사</small></span></div>
+      </div>
+      <div class="fx-btns">
+        <a class="fx-btn y" href="https://mycl.io" target="_blank" rel="noopener"><b>마이클 바로가기</b><small>mycl.io ↗</small></a>
+        <a class="fx-btn m" href="#map"><b>도구 지도</b><small>다시 보기 →</small></a>
+        <a class="fx-btn p" href="#top"><b>맨 위로</b><small>처음부터 ↑</small></a>
+      </div>
     </div>
-    <div class="f-col">
-      <b class="f-h">오늘 연수 순서</b>
-      <a href="#map"><i>1</i>상황별 도구 지도</a><a href="#cat-first"><i>2</i>도구 하나씩 열어 보기</a><a href="#seat"><i>3</i>마이클 자리배치</a><a href="#tips"><i>4</i>우리 반에 맞게 쓰는 팁</a>
+    <h4 class="fx-h">오늘 연수 순서</h4>
+    <div class="fx-parts">
+      <a href="#map" style="--pc:#FFB36B"><i>PART 1</i><b>상황별 도구 지도</b></a>
+      <a href="#cat-first" style="--pc:#FFE27A"><i>PART 2</i><b>도구 하나씩 열어 보기</b></a>
+      <a href="#seat" style="--pc:#9BE3C6"><i>PART 3</i><b>마이클 자리배치</b></a>
+      <a href="#tips" style="--pc:#A9D8F5"><i>PART 4</i><b>우리 반에 맞게 쓰는 팁</b></a>
     </div>
-    <div class="f-col">
-      <b class="f-h">기억해 주세요</b>
-      <p class="f-note">도구는 마이클에 로그인한 상태에서 열려요.</p>
-      <p class="f-note">학생 개인정보는 넣지 말고, 반 이름·상황만 적어 주세요.</p>
-      <p class="f-note">만든 양식은 한글 에디터에서 고쳐 쓰고 내려받아요.</p>
+    <h4 class="fx-h">기억해 주세요</h4>
+    <div class="fx-notes">
+      <div class="note" style="--nc:#FFE27A;--r:-2deg"><span class="pin"></span><b>로그인 먼저</b>도구는 마이클에 로그인한 상태에서 열려요.</div>
+      <div class="note" style="--nc:#FFC2D9;--r:1.5deg"><span class="pin"></span><b>개인정보는 빼고</b>학생 이름 대신 반 이름·상황만 적어 주세요.</div>
+      <div class="note" style="--nc:#B9EFD8;--r:-1deg"><span class="pin"></span><b>고쳐서 쓰기</b>한글 에디터에서 다듬고 내려받아요.</div>
     </div>
   </div>
   <div class="f-stage" aria-hidden="true">
@@ -1440,7 +1498,7 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
    'M0,40 Q40,0 80,40 Q120,0 160,40 Q200,0 240,40 Q280,0 320,40 Q360,0 400,40 Q440,0 480,40 Q520,0 560,40 Q600,0 640,40 Q680,0 720,40 Q760,0 800,40 Q840,0 880,40 Q920,0 960,40 Q1000,0 1040,40 Q1080,0 1120,40 Q1160,0 1200,40 Q1240,0 1280,40 Q1320,0 1360,40 Q1400,0 1440,40 L1440,60 L0,60 Z'];
  const bg=el=>{const c=getComputedStyle(el).backgroundColor;return c&&c!=='rgba(0, 0, 0, 0)'?c:'#FFF8EC'};
  for(let i=1;i<flat.length;i++){const a=flat[i-1],b=flat[i];if(a.classList.contains('hero'))continue;const d=document.createElement('div');d.className='wave';d.setAttribute('aria-hidden','true');d.style.background=bg(a);
-   d.innerHTML=`<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="${shapes[i%3]}" fill="${bg(b)}"/></svg>`;b.parentNode.insertBefore(d,b);b.style.borderTop='0'}
+   const sh=shapes[i%3],top=sh.replace(/ L1440,60 L0,60 Z$/,'');d.innerHTML=`<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path class="wf" d="${sh}" fill="${bg(b)}"/><path class="wl" d="${top}" fill="none"/></svg>`;b.parentNode.insertBefore(d,b);b.style.borderTop='0'}
  // 2) hero flat shapes + mouse parallax
  const hb=q('.hero-bg'),hero=q('.hero');
  if(hb){const S=[['c',7,18,26,'#FFD54F',.6],['r',85,14,60,'#7CF0C5',1.2],['p',46,8,34,'#FF8C3A',.9],['t',92,62,34,'#E0507A',.7],['z',4,70,90,'#8FD3F5',1.1],['c',60,86,18,'#FF5FA2',1.4],['p',24,92,24,'#fff',.5],['r',38,40,30,'#FFD54F',.8]];
