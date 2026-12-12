@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이클로 하는 학급운영 · 연수 자료</title>
+<meta name="description" content="마이클 AI 업무도구로 만든 학급운영 도구 25종과 자리배치 프로그램을 상황별로 소개하는 연수 페이지">
+<link rel="icon" href="char-logo.png">
+<style>
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{
+  --teal:#39A79F; --teal-d:#22786F; --teal-l:#E3F4F2;
+  --ink:#1E1E1E; --sub:#5C5045; --brown:#4E2A17;
+  --paper:#FFFDF8; --line:#E9E2D6;
+  --or:#FF8C3A; --ye:#FFD54F; --bl:#8FCDF2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Paperlogy','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap}
+.brand img{height:44px}
+nav.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.cats::-webkit-scrollbar{display:none}
+nav.cats a{flex:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;border:2px solid transparent;transition:.15s}
+nav.cats a:hover,nav.cats a.on{border-color:var(--ink);background:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--teal);color:#fff;border-bottom:2px solid var(--ink)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2px);background-size:26px 26px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:end;gap:20px;min-height:520px;padding-top:56px}
+.hero .kick{display:inline-block;background:#fff;color:var(--teal-d);font-weight:700;font-size:15px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;line-height:1.15;margin:22px 0 16px;letter-spacing:-.02em;text-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.hero h1 em{font-style:normal;color:var(--ye)}
+.hero p.lead{font-size:clamp(16px,1.8vw,20px);font-weight:500;opacity:.95;max-width:560px}
+.hero .who{margin:26px 0 54px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.hero .who span{background:rgba(0,0,0,.18);padding:6px 14px;border-radius:10px}
+.hero .chars{position:relative;height:100%;min-height:440px}
+.hero .chars img{position:absolute;bottom:-6px;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.18))}
+.hero .chars .c1{right:0;height:430px}
+.hero .chars .c2{right:220px;height:330px;transform:scaleX(-1)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.stat{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:4px 4px 0 var(--ink);min-width:112px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--teal-d)}
+.stat small{font-size:13px;font-weight:600;color:var(--sub)}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head .no{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.sec-head h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--sub);font-weight:500;width:100%}
+
+/* flow */
+.flow{background:#fff;border-bottom:2px solid var(--ink)}
+.flow-grid{display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
+.step{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px 16px 16px;box-shadow:4px 4px 0 var(--ink)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ye);border:2px solid var(--ink);font-weight:800;margin-bottom:10px}
+.step b{display:block;font-size:17px;font-weight:700;margin-bottom:4px}
+.step span{font-size:14px;color:var(--sub);line-height:1.5}
+.flow .bow{width:100%;max-width:260px;justify-self:center}
+.agenda{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.agenda a{display:block;border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;font-weight:600;transition:.15s;background:var(--paper)}
+.agenda a:hover{border-style:solid;transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+.agenda small{display:block;color:var(--teal-d);font-weight:800;font-size:13px}
+
+/* situation map */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.map a{display:flex;gap:14px;align-items:center;padding:18px;border:2px solid var(--ink);border-radius:20px;background:var(--bg);box-shadow:5px 5px 0 var(--ink);transition:.15s}
+.map a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.map .ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#fff;border:2px solid var(--ink)}
+.map b{display:block;font-size:19px;font-weight:800}
+.map span{font-size:14px;color:var(--sub);font-weight:500}
+.map em{font-style:normal;font-size:12px;font-weight:700;background:var(--c);color:#fff;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+
+/* category */
+.cat{border-top:2px solid var(--ink);background:var(--bg)}
+.cat .sec-head .no{background:var(--c);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--ink);transition:.15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:4/3.1;overflow:hidden;background:var(--bg);border-bottom:2px solid var(--ink);cursor:zoom-in}
+.thumb img{width:100%;object-fit:cover;object-position:top}
+.thumb .pg{position:absolute;right:10px;top:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.thumb .zoom{position:absolute;left:10px;bottom:10px;background:#fff;border:2px solid var(--ink);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;opacity:0;transition:.15s}
+.thumb:hover .zoom{opacity:1}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .no{font-size:12px;font-weight:700;color:var(--c)}
+.card h3{font-size:20px;font-weight:800;line-height:1.3}
+.card p{font-size:14px;color:var(--sub);font-weight:500;flex:1}
+.open{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;transition:.15s}
+.open:hover{filter:brightness(1.08)}
+.open svg{width:16px;height:16px}
+.cat-wrap{position:relative}
+.cat-char{position:absolute;right:10px;top:-24px;height:150px;pointer-events:none}
+
+/* seat */
+.seat{background:var(--ink);color:#fff;border-top:2px solid var(--ink);position:relative;overflow:hidden}
+.seat:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:40px 40px}
+.seat .wrap{position:relative;display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:center}
+.seat .sec-head .no{background:var(--ye);color:var(--ink);border-color:#fff}
+.seat .sec-head p{color:#cfcfcf}
+.seat ul{list-style:none;display:grid;gap:10px;margin:6px 0 26px}
+.seat li{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:16px}
+.seat li strong{color:var(--ye);font-weight:700}
+.seat li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-size:14px}
+.desks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px;margin-bottom:26px}
+.desks i{height:30px;border-radius:7px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35)}
+.desks i:nth-child(2n){margin-right:6px}
+.desks i.h{background:var(--teal);border-color:#fff}
+.big-open{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:800;background:var(--ye);color:var(--ink);border:2px solid #fff;border-radius:16px;padding:14px 26px;box-shadow:5px 5px 0 var(--teal)}
+.big-open:hover{transform:translate(-2px,-2px)}
+.seat .char{height:440px;justify-self:center;filter:drop-shadow(6px 6px 0 rgba(57,167,159,.5))}
+.note{margin-top:16px;font-size:13px;color:#bdbdbd}
+
+/* tips */
+.tips .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tip{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:4px 4px 0 var(--ink)}
+.tip b{display:block;font-size:18px;font-weight:800;margin-bottom:6px}
+.tip span{font-size:15px;color:var(--sub);font-weight:500}
+.tip .emo{font-size:26px;margin-bottom:6px}
+
+footer{background:var(--teal);color:#fff;border-top:2px solid var(--ink);padding:40px 0 0;overflow:hidden}
+footer .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .f-txt{padding-bottom:40px}
+footer h3{font-size:24px;font-weight:800}
+footer p{opacity:.9;font-weight:500}
+footer img{height:230px;margin-bottom:-4px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(20,20,20,.86);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb .bar{color:#fff;font-weight:700;font-size:18px;margin-bottom:12px;display:flex;gap:16px;align-items:center}
+.lb .pages{display:flex;gap:16px;overflow-x:auto;max-width:100%;padding:6px 6px 14px;scroll-snap-type:x mandatory}
+.lb .pages img{height:min(78vh,1000px);width:auto;max-width:none;border-radius:8px;border:2px solid #fff;scroll-snap-align:center;background:#fff}
+.lb button{font-family:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 14px;cursor:pointer}
+.lb a.open{display:inline-flex;margin:0;padding:6px 14px;font-size:15px}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;min-height:auto}
+  .hero .chars{min-height:300px}
+  .hero .chars .c1{height:300px}.hero .chars .c2{height:230px;right:170px}
+  .flow-grid,.seat .wrap{grid-template-columns:1fr}
+  .flow .bow{max-width:180px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .agenda,.map,.tips .grid{grid-template-columns:1fr 1fr}
+  .seat .char{height:300px}
+  .cat-char{display:none}
+  .brand span{display:none}
+}
+@media (max-width:560px){
+  .agenda,.map,.tips .grid,.steps{grid-template-columns:1fr}
+}
+@media print{header.top,.lb{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="char-logo.png" alt="마이클 로고"><span>학급운영 연수</span></a>
+    <nav class="cats" id="nav"></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="kick">마이클 AI 업무도구 연수 · 학급운영 파트</span>
+      <h1>입력 몇 줄로<br><em>우리 반 양식</em>이 뚝딱!</h1>
+      <p class="lead">새 학기 첫 만남부터 학년 마무리까지, 담임 선생님이 1년 동안 쓰는 학급운영 양식을 마이클 맞춤 도구로 만들었어요. 상황을 고르고, 도구를 열고, 바로 써 보세요.</p>
+      <div class="who"><span>강사 · 월촌중학교 김재현</span><span>학급운영 도구 25종 + 마이클 자리배치</span></div>
+      <div class="stats" style="margin-bottom:56px">
+        <div class="stat"><b id="st-tools">25</b><small>학급운영 도구</small></div>
+        <div class="stat"><b>6</b><small>상황 유형</small></div>
+        <div class="stat"><b>1</b><small>마이클 자리배치</small></div>
+      </div>
+    </div>
+    <div class="chars">
+      <img class="c2" src="char-purple_point.png" alt="">
+      <img class="c1" src="char-white_suit.png" alt="마이클 캐릭터">
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="how">
+  <div class="wrap">
+    <div class="flow-grid">
+      <div>
+        <div class="sec-head"><span class="no">START</span><h2>마이클 맞춤 도구, 이렇게 써요</h2><p>모든 도구는 같은 순서로 움직여요. 한 번만 익히면 25개 도구를 다 쓸 수 있어요.</p></div>
+        <div class="steps">
+          <div class="step"><b>로그인</b><span>마이클(mycl.io)에 로그인해요.</span></div>
+          <div class="step"><b>도구 열기</b><span>아래 카드의 ‘도구 열기’를 눌러요.</span></div>
+          <div class="step"><b>입력하기</b><span>학년·반과 우리 반 상황을 짧게 적어요.</span></div>
+          <div class="step"><b>자동 생성</b><span>AI가 내용을 채운 한글 양식이 나와요.</span></div>
+          <div class="step"><b>고쳐 쓰기</b><span>한글 에디터에서 다듬고 내려받아요.</span></div>
+        </div>
+      </div>
+      <img class="bow" src="char-bow_orange.png" alt="인사하는 마이클 캐릭터">
+    </div>
+    <div class="agenda">
+      <a href="#map"><small>PART 1</small>상황별 도구 지도</a>
+      <a href="#cat-first"><small>PART 2</small>도구 하나씩 열어 보기</a>
+      <a href="#seat"><small>PART 3</small>마이클 자리배치</a>
+      <a href="#tips"><small>PART 4</small>우리 반에 맞게 쓰는 팁</a>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">PART 1</span><h2>이럴 땐, 이 도구!</h2><p>지금 필요한 상황을 누르면 그 상황의 도구로 바로 이동해요.</p></div>
+    <div class="map" id="mapGrid"></div>
+  </div>
+</section>
+
+<div id="cats"></div>
+
+<section class="seat" id="seat">
+  <div class="wrap">
+    <div>
+      <div class="sec-head"><span class="no">PART 3</span><h2>마이클 자리배치</h2><p>바이브코딩으로 만든 우리 반 자리배치 프로그램이에요. 아이들 눈에는 공평한 제비뽑기, 사실은 선생님이 정한 규칙이 그대로 지켜져요.</p></div>
+      <div class="desks" aria-hidden="true"><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="h"></i></div>
+      <ul>
+        <li><b>1</b><span><strong>6가지 규칙</strong> · 짝꿍 지정, 짝꿍 금지, 주변 선호, 주변 금지, 주변 금지 그룹, 성별 매칭</span></li>
+        <li><b>2</b><span><strong>우리 교실 도면</strong> · 행·열 설정, 빈자리 지정, 드래그로 자리 고정</span></li>
+        <li><b>3</b><span><strong>교사·학생 시점</strong> · 버튼 하나로 학생 입장 배치도로 바꿔 보여 주기</span></li>
+        <li><b>4</b><span><strong>공정성 증명</strong> · 랜덤 뽑기, 규칙 확인, PDF 저장, 이동 타이머, 설정 저장·불러오기</span></li>
+      </ul>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="big-open" href="https://resplendent-seahorse-3ef0ed.netlify.app/" target="_blank" rel="noopener">자리배치 바로 열기 ↗</a>
+        <a class="big-open" style="background:#fff" href="https://mycl.io/my-class/ai-class-tool" target="_blank" rel="noopener">마이클 AI 수업 도구에서 찾기 ↗</a>
+      </div>
+      <p class="note">※ 처음이라면 ‘샘플 데이터로 체험하기’로 시작해 보세요. 실제 학생 명단은 각자 교실에서만 넣어 주세요.</p>
+    </div>
+    <img class="char" src="char-hat_black.png" alt="가리키는 마이클 캐릭터">
+  </div>
+</section>
+
+<section class="tips" id="tips">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">PART 4</span><h2>우리 반에 맞게 쓰는 팁</h2></div>
+    <div class="grid">
+      <div class="tip"><div class="emo">✍️</div><b>입력은 구체적으로</b><span>“존중과 책임, 아침 한 줄 일기”처럼 우리 반 이야기를 적을수록 결과가 살아나요.</span></div>
+      <div class="tip"><div class="emo">🔁</div><b>마음에 안 들면 다시</b><span>같은 입력으로 다시 생성하면 문구가 새로 나와요. 좋은 문장만 골라 쓰세요.</span></div>
+      <div class="tip"><div class="emo">🧩</div><b>영역별 질문 칸 활용</b><span>기초조사서·자기소개는 성격·교우관계·학업·진로 칸에 묻고 싶은 것을 적으면 질문에 반영돼요.</span></div>
+      <div class="tip"><div class="emo">🔒</div><b>개인정보는 넣지 않기</b><span>학생 실명·연락처는 입력하지 말고, 출력한 뒤 종이에 직접 적어 주세요.</span></div>
+      <div class="tip"><div class="emo">🖨️</div><b>한글로 바로 인쇄</b><span>결과는 한글 양식이라 한글 에디터에서 고친 뒤 그대로 인쇄하면 돼요.</span></div>
+      <div class="tip"><div class="emo">⭐</div><b>즐겨찾기 해 두기</b><span>자주 쓰는 도구는 마이클에서 별표를 눌러 보관함에 넣어 두세요.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-txt">
+      <h3>함께해 주셔서 감사합니다!</h3>
+      <p>마이클 AI 업무도구 연수 · 학급운영 파트 · 월촌중학교 김재현</p>
+      <p style="font-size:13px;margin-top:8px;opacity:.8">도구는 마이클에 로그인한 상태에서 열려요.</p>
+    </div>
+    <img src="char-red_cover.png" alt="마이클 캐릭터">
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="bar"><span id="lbTitle"></span><a class="open" id="lbOpen" target="_blank" rel="noopener">도구 열기 ↗</a><button id="lbClose">닫기 ✕</button></div>
+  <div class="pages" id="lbPages"></div>
+</div>
+
+<script>
+const URL_ = s => `https://mycl.io/tool/custom-tool?seq=${s}`;
+const CATS = [
+ {id:'first',name:'새 학기 첫 만남',sub:'3월 첫 주, 서로를 알아 가요',ic:'🌱',c:'#FF8C3A',bg:'#FFF1E6',char:'purple_point'},
+ {id:'plan',name:'학급 운영 · 규칙',sub:'1년 운영 틀과 역할을 세워요',ic:'🗂️',c:'#E0A100',bg:'#FFF8DC'},
+ {id:'talk',name:'소통 · 게시',sub:'교실 벽과 가정에 소식을 전해요',ic:'📣',c:'#2E95D0',bg:'#E9F5FD'},
+ {id:'care',name:'상담 · 마음 돌봄',sub:'한 명 한 명의 마음을 들어요',ic:'💗',c:'#2FA37A',bg:'#E7F6EF'},
+ {id:'cheer',name:'동기 · 이벤트',sub:'칭찬과 재미로 힘을 북돋아요',ic:'🎉',c:'#E0507A',bg:'#FDECF1'},
+ {id:'end',name:'학기 · 학년 마무리',sub:'함께한 시간을 돌아봐요',ic:'🏆',c:'#7D5FCB',bg:'#F1ECFB'},
+];
+const TOOLS = [
+ {s:891,c:'first',n:'우리 반 생활 안내서',u:'첫날 나눠 주는 학급 생활 규칙과 하루 흐름 안내',p:2},
+ {s:903,c:'first',n:'나를 소개합니다',u:'자기소개 프로필 + 성격·교우관계·학업·진로 질문 20개',p:5},
+ {s:902,c:'first',n:'친구 찾기 빙고',u:'첫 만남에 친구를 찾아 사인 받는 4×4 빙고',p:1},
+ {s:901,c:'first',n:'학부모 안내문 + 기초조사서',u:'첫 편지·기본 정보 1쪽 + 영역별 질문 16개',p:5},
+ {s:914,c:'plan',n:'학급 운영 계획서',u:'초·중·고 학교급에 맞춘 1년 학급 운영 계획',p:4},
+ {s:889,c:'plan',n:'학급 운영 계획서 (강아지 디자인)',u:'같은 계획서를 귀여운 강아지 양식으로',p:null,img:'logo'},
+ {s:897,c:'plan',n:'우리 반 약속 만들기',u:'학급 가치와 약속을 함께 정하는 활동지',p:2},
+ {s:904,c:'plan',n:'1인 1역 역할 카드',u:'역할 20개 · 반 인원에 맞춘 인원 배분표와 게시 카드',p:3},
+ {s:899,c:'plan',n:'우리 반 청소구역표',u:'청소 구역 배정표와 자가 점검표',p:2},
+ {s:905,c:'plan',n:'우리 모둠 약속 활동지',u:'모둠 이름·역할·약속을 정하는 활동지',p:2},
+ {s:898,c:'talk',n:'우리 반 알림판',u:'교실에 붙이는 공지 게시물',p:1},
+ {s:909,c:'talk',n:'이번 주 우리 반 주간 알림판',u:'한 주 일정·준비물·과제 안내',p:1},
+ {s:900,c:'talk',n:'우리 반 학급 신문',u:'메모만 적으면 한 달 학급 소식이 신문으로',p:1},
+ {s:911,c:'talk',n:'생일 축하 달력과 카드',u:'12달 생일 달력과 오려 쓰는 축하 카드',p:2},
+ {s:910,c:'talk',n:'우리 반 학급회의 세트',u:'회의 진행표와 안건 제안 쪽지 6장',p:2},
+ {s:890,c:'care',n:'상담 질문지',u:'상담 전 학생의 생활과 고민을 미리 파악',p:2},
+ {s:906,c:'care',n:'선생님을 부탁해 설문지',u:'학생이 담임에게 바라는 점을 듣는 설문',p:1},
+ {s:908,c:'care',n:'마음 돌아보기 성찰지',u:'다툼 뒤 마음을 정리하고 관계를 회복',p:2},
+ {s:894,c:'cheer',n:'우리 반 행복 쿠폰북',u:'칭찬 보상 쿠폰 16장 (8장은 직접 쓰기)',p:2},
+ {s:907,c:'cheer',n:'행운의 학급 복권',u:'안내 1쪽 + 등수가 적힌 복권 20장',p:2},
+ {s:895,c:'cheer',n:'시험 응원 키트',u:'시험 전 응원 선물 봉투에 붙이는 라벨',p:2},
+ {s:896,c:'cheer',n:'우리 반 방탈출',u:'모둠이 협동해 푸는 미션 활동지',p:3},
+ {s:892,c:'end',n:'별별 상장',u:'방학식·학년말에 친구 장점으로 주는 상장',p:2},
+ {s:893,c:'end',n:'별별 상장 투표지',u:'상장 후보를 뽑는 투표 용지',p:2},
+ {s:912,c:'end',n:'칭찬 릴레이와 롤링페이퍼',u:'칭찬 릴레이 40칸과 롤링페이퍼',p:5},
+];
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+const CHAR={first:'bow_orange',plan:null,talk:'purple_point',care:null,cheer:'white_suit',end:null};
+document.getElementById('st-tools').textContent=TOOLS.length;
+const nav=document.getElementById('nav'), map=document.getElementById('mapGrid'), box=document.getElementById('cats');
+CATS.forEach((c,i)=>{
+  const list=TOOLS.filter(t=>t.c===c.id);
+  nav.insertAdjacentHTML('beforeend',`<a href="#cat-${c.id}">${c.name}</a>`);
+  map.insertAdjacentHTML('beforeend',`<a href="#cat-${c.id}" style="--bg:${c.bg};--c:${c.c}"><span class="ic">${c.ic}</span><span><b>${c.name}<em>${list.length}</em></b><span>${c.sub}</span></span></a>`);
+  const cards=list.map(t=>{
+    const th = t.p ? `<div class="thumb" data-s="${t.s}"><img loading="lazy" src="img-${t.s}_1.jpg" alt="${t.n} 예시 출력"><span class="pg">${t.p}쪽</span><span class="zoom">🔍 예시 전체 보기</span></div>`
+                   : `<div class="thumb" style="display:grid;place-items:center;cursor:default"><img src="char-logo.png" alt="" style="height:70%;width:auto;object-fit:contain"></div>`;
+    return `<article class="card">${th}<div class="body"><span class="no">No.${t.s}</span><h3>${t.n}</h3><p>${t.u}</p><a class="open" href="${URL_(t.s)}" target="_blank" rel="noopener">도구 열기 ${ICON}</a></div></article>`;
+  }).join('');
+  box.insertAdjacentHTML('beforeend',`<section class="cat" id="cat-${c.id}" style="--c:${c.c};--bg:${c.bg}"><div class="wrap cat-wrap">
+    ${CHAR[c.id]?`<img class="cat-char" src="char-${CHAR[c.id]}.png" alt="">`:''}
+    <div class="sec-head"><span class="no">${c.ic} 상황 ${i+1}</span><h2>${c.name}</h2><p>${c.sub} · 도구 ${list.length}개</p></div>
+    <div class="cards">${cards}</div></div></section>`);
+});
+// lightbox
+const lb=document.getElementById('lb'), lbP=document.getElementById('lbPages');
+document.addEventListener('click',e=>{
+  const th=e.target.closest('.thumb[data-s]'); if(!th) return;
+  const t=TOOLS.find(x=>x.s==th.dataset.s);
+  document.getElementById('lbTitle').textContent=`${t.n} · 예시 출력 ${t.p}쪽`;
+  document.getElementById('lbOpen').href=URL_(t.s);
+  lbP.innerHTML=Array.from({length:t.p},(_,i)=>`<img src="img-${t.s}_${i+1}.jpg" alt="${t.n} ${i+1}쪽">`).join('');
+  lb.classList.add('on'); lbP.scrollLeft=0;
+});
+const close=()=>lb.classList.remove('on');
+document.getElementById('lbClose').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// active nav
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.cat').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
