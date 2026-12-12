@@ -804,6 +804,83 @@ footer img{margin-bottom:0}
   footer{padding-top:48px}
   .f-stage{height:110px;margin-top:28px}.f-stage img{height:96px;margin:0 -10px}
 }
+/* ===== FX 2 : fun & flat ===== */
+.wave{display:block;height:44px;margin:-1px 0;position:relative;z-index:3;line-height:0;pointer-events:none}
+.wave svg{width:100%;height:100%;display:block}
+.wave path{stroke:#000;stroke-width:3;vector-effect:non-scaling-stroke}
+@media (max-width:700px){.wave{height:26px}}
+/* hero floating flat shapes */
+.shp{position:absolute;pointer-events:none;transition:transform .25s ease-out;will-change:transform}
+.shp i{display:block;animation:shpf 6s ease-in-out infinite}
+.shp.s-c i{width:var(--s);height:var(--s);border-radius:50%;background:var(--f);border:3px solid #000}
+.shp.s-r i{width:var(--s);height:var(--s);border-radius:50%;border:6px solid var(--f)}
+.shp.s-p i{width:var(--s);height:var(--s);background:var(--f);clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%)}
+.shp.s-t i{width:0;height:0;border-left:calc(var(--s)/2) solid transparent;border-right:calc(var(--s)/2) solid transparent;border-bottom:var(--s) solid var(--f)}
+.shp.s-z svg{width:var(--s);height:calc(var(--s)*.4);display:block;animation:shpf 5s ease-in-out infinite}
+.shp.s-z path{fill:none;stroke:var(--f);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes shpf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(14deg)}}
+/* spinning sticker badge */
+.badge-spin{position:absolute;width:130px;height:130px;right:-10px;bottom:120px;z-index:4;cursor:pointer;pointer-events:auto}
+.badge-spin svg{width:100%;height:100%;animation:bspin 14s linear infinite}
+.badge-spin:hover svg{animation-duration:3s}
+.badge-spin .core{position:absolute;inset:32px;border-radius:50%;background:#FFD54F;border:3px solid #000;display:grid;place-items:center;font-weight:800;font-size:22px;color:#000;box-shadow:3px 3px 0 #000;transition:transform .2s}
+.badge-spin:hover .core{transform:scale(1.1) rotate(-10deg)}
+.badge-spin text{font-weight:800;font-size:12.5px;letter-spacing:2.2px;fill:#fff}
+.badge-spin .ring{fill:#E0507A;stroke:#000;stroke-width:3}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (max-width:960px){.badge-spin{width:96px;height:96px;right:6px;bottom:auto;top:10px}.badge-spin .core{inset:24px;font-size:16px}}
+/* headline letter pop */
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) scale(.6) rotate(-8deg);animation:chpop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*35ms + 150ms)}
+.hero h1 .ch:hover{animation:chjig .5s ease}
+@keyframes chpop{to{opacity:1;transform:none}}
+@keyframes chjig{0%,100%{transform:none}30%{transform:translateY(-12px) rotate(-8deg)}60%{transform:translateY(2px) rotate(5deg)}}
+/* section title highlighter */
+.hl{position:relative;z-index:0;white-space:normal}
+.hl:before{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.34em;background:#FFD54F;z-index:-1;border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1) .2s}
+.hl.lit:before{transform:scaleX(1)}
+.roulette .hl:before,.seat .hl:before{background:#E0507A}
+.cat .hl:before{background:#fff}
+/* thumbnail scroll-through on hover */
+.card .thumb img:not([style]){position:absolute;left:0;top:0;width:100%;height:auto;transform:none !important;transition:top 3.2s cubic-bezier(.45,0,.3,1),transform 3.2s cubic-bezier(.45,0,.3,1) !important}
+.card:hover .thumb img:not([style]){top:100%;transform:translateY(-100%) !important}
+.card .thumb:after{z-index:1}
+.card .thumb .scroll-hint{position:absolute;left:50%;bottom:10px;z-index:2;transform:translateX(-50%);font-size:11px;font-weight:800;background:#000;color:#fff;border-radius:999px;padding:3px 10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.card:hover .thumb .scroll-hint{opacity:.85}
+/* map tile icon wiggle */
+.map a:hover .ic{animation:wig .6s ease}
+@keyframes wig{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.1)}40%{transform:rotate(10deg) scale(1.1)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+/* jelly buttons */
+.btn-main:hover,.spin-btn:hover,.arc-go:hover,.f-btn.y:hover{animation:jelly .5s ease}
+@keyframes jelly{0%,100%{scale:1 1}30%{scale:1.08 .92}50%{scale:.95 1.05}70%{scale:1.03 .97}}
+/* click stars */
+.cstar{position:fixed;z-index:9999;pointer-events:none;width:14px;height:14px;background:var(--f);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:cstar .7s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes cstar{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.2);opacity:0}}
+/* peeking characters */
+.peek-ch{position:absolute;z-index:5;height:170px;pointer-events:auto;cursor:pointer;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.peek-ch.l{left:0;transform:translateX(-110%) rotate(18deg);transform-origin:bottom left}
+.peek-ch.r{right:0;transform:translateX(110%) rotate(-18deg);transform-origin:bottom right}
+.peek-ch.on.l{transform:translateX(-38%) rotate(18deg)}
+.peek-ch.on.r{transform:translateX(38%) rotate(-18deg)}
+.peek-ch.on:hover.l{transform:translateX(-20%) rotate(6deg)}
+.peek-ch.on:hover.r{transform:translateX(20%) rotate(-6deg)}
+.peek-bub{position:absolute;z-index:6;font-weight:800;font-size:14px;background:#fff;color:#000;border:2px solid #000;border-radius:14px;padding:6px 12px;box-shadow:3px 3px 0 #000;opacity:0;transform:scale(.5);transition:.35s cubic-bezier(.3,1.6,.5,1) .5s;white-space:nowrap;pointer-events:none}
+.peek-bub.on{opacity:1;transform:none}
+@media (max-width:700px){.peek-ch{height:110px}.peek-bub{font-size:12px}}
+/* logo parade */
+.parade{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:9998;pointer-events:none;overflow:hidden}
+.parade img{position:absolute;bottom:-6px;height:140px;animation:parade 4.2s linear forwards,hop .35s ease-in-out infinite alternate}
+@keyframes parade{from{left:-160px}to{left:calc(100% + 40px)}}
+@keyframes hop{from{translate:0 0}to{translate:0 -16px}}
+header.top .brand img{transition:transform .2s}
+header.top .brand:active img{transform:scale(.85) rotate(-10deg)}
+/* scroll-speed marquee already; card number stamp */
+.cat .wm{transition:transform .2s linear}
+@media (prefers-reduced-motion:reduce){.shp i,.shp svg,.badge-spin svg,.hero h1 .ch,.peek-ch,.parade img{animation:none !important;transition:none !important}.hero h1 .ch{opacity:1;transform:none}}
+
+.hero-in{position:relative;z-index:2}
+.hero-bg{z-index:0}
+@media (max-width:1280px){.peek-ch,.peek-bub{display:none}}
+@media (max-width:700px){.badge-spin{display:none}.shp:nth-child(n+8){display:none}.shp{opacity:.7}}
 </style>
 </head>
 <body>
@@ -1349,6 +1426,52 @@ const slot=document.getElementById('slot'),sN=document.getElementById('sName'),s
 btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove('done');slot.classList.add('spin');const POOL=__pool();const final=POOL[Math.floor(Math.random()*POOL.length)];let n=0,total=22;
   (function tick(){const t=n<total-1?POOL[Math.floor(Math.random()*POOL.length)]:final;sN.textContent=t.n;sU.textContent=t.u;sI.src=`img-${t.s}_1.jpg`;n++;
     if(n<total)setTimeout(tick,40+n*n*0.9);else{slot.classList.remove('spin');slot.classList.add('done');sO.href=URL_(final.s);const r=slot.getBoundingClientRect();burst(r.left+r.width/2,r.top+30,90);busy=false}})()});
+})();
+</script>
+<script>
+// ===== FX 2 =====
+(()=>{const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches;const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+ // 1) section dividers: shape in next section's colour on previous section's colour
+ const secs=qa('body > section, body > footer, #cats > section').filter(s=>s.offsetParent!==null);
+ const order=[];document.querySelectorAll('section, footer').forEach(s=>{if(!s.closest('section')||s===s.closest('section'))order.push(s)});
+ const flat=order.filter(s=>!s.parentElement.closest('section'));
+ const shapes=['M0,24 C120,4 240,4 360,24 C480,44 600,44 720,24 C840,4 960,4 1080,24 C1200,44 1320,44 1440,24 L1440,60 L0,60 Z',
+   'M0,30 L60,10 L120,30 L180,10 L240,30 L300,10 L360,30 L420,10 L480,30 L540,10 L600,30 L660,10 L720,30 L780,10 L840,30 L900,10 L960,30 L1020,10 L1080,30 L1140,10 L1200,30 L1260,10 L1320,30 L1380,10 L1440,30 L1440,60 L0,60 Z',
+   'M0,40 Q40,0 80,40 Q120,0 160,40 Q200,0 240,40 Q280,0 320,40 Q360,0 400,40 Q440,0 480,40 Q520,0 560,40 Q600,0 640,40 Q680,0 720,40 Q760,0 800,40 Q840,0 880,40 Q920,0 960,40 Q1000,0 1040,40 Q1080,0 1120,40 Q1160,0 1200,40 Q1240,0 1280,40 Q1320,0 1360,40 Q1400,0 1440,40 L1440,60 L0,60 Z'];
+ const bg=el=>{const c=getComputedStyle(el).backgroundColor;return c&&c!=='rgba(0, 0, 0, 0)'?c:'#FFF8EC'};
+ for(let i=1;i<flat.length;i++){const a=flat[i-1],b=flat[i];if(a.classList.contains('hero'))continue;const d=document.createElement('div');d.className='wave';d.setAttribute('aria-hidden','true');d.style.background=bg(a);
+   d.innerHTML=`<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="${shapes[i%3]}" fill="${bg(b)}"/></svg>`;b.parentNode.insertBefore(d,b);b.style.borderTop='0'}
+ // 2) hero flat shapes + mouse parallax
+ const hb=q('.hero-bg'),hero=q('.hero');
+ if(hb){const S=[['c',7,18,26,'#FFD54F',.6],['r',85,14,60,'#7CF0C5',1.2],['p',46,8,34,'#FF8C3A',.9],['t',92,62,34,'#E0507A',.7],['z',4,70,90,'#8FD3F5',1.1],['c',60,86,18,'#FF5FA2',1.4],['p',24,92,24,'#fff',.5],['r',38,40,30,'#FFD54F',.8]];
+  S.forEach(([k,x,y,s,f,dp],i)=>{const e=document.createElement('span');e.className='shp s-'+k;e.style.cssText=`left:${x}%;top:${y}%;--s:${s}px;--f:${f}`;e.dataset.d=dp;
+   e.innerHTML=k==='z'?'<svg viewBox="0 0 100 40"><path d="M4 30 L20 10 L36 30 L52 10 L68 30 L84 10 L96 24"/></svg>':'<i style="animation-delay:'+(-i*0.8)+'s"></i>';hb.appendChild(e)});
+  if(!RMx&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;qa('.shp',hb).forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${-mx*40*d}px,${-my*30*d}px)`})})}
+ // 3) spinning sticker badge
+ const art=q('.hero-art');if(art){const b=document.createElement('a');b.className='badge-spin';b.href='#game';b.title='마이클 오락실로!';
+  b.innerHTML='<svg viewBox="0 0 130 130"><defs><path id="bcp" d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><circle class="ring" cx="65" cy="65" r="62"/><text><textPath href="#bcp">MYCL · 학급운영 · 24 TOOLS · 오락실 GO ·</textPath></text></svg><span class="core">GO!</span>';art.appendChild(b)}
+ // 4) headline letters pop in
+ const h1=q('.hero h1');if(h1&&!RMx){let i=0;const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')wrap(c)})};wrap(h1)}
+ // 5) section title highlighter
+ qa('section:not(.hero) .sec-head h2').forEach(h=>{if(h.querySelector('.hl'))return;const s=document.createElement('span');s.className='hl';while(h.firstChild)s.appendChild(h.firstChild);h.appendChild(s)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io.unobserve(e.target)}}),{threshold:.6});qa('.hl').forEach(h=>io.observe(h));
+ // 6) thumbnail scroll hint
+ qa('.card .thumb').forEach(t=>{if(t.querySelector('img:not([style])')&&!t.querySelector('.scroll-hint')){const h=document.createElement('span');h.className='scroll-hint';h.textContent='양식 훑어보는 중…';t.appendChild(h)}});
+ // 7) click stars
+ if(!RMx)addEventListener('pointerdown',e=>{if(e.target.closest('canvas'))return;const C=['#FFD54F','#FF5FA2','#7CF0C5','#8FD3F5','#FF8C3A'];for(let i=0;i<7;i++){const s=document.createElement('i');s.className='cstar';const a=Math.random()*6.28,d=30+Math.random()*40;s.style.cssText=`left:${e.clientX-7}px;top:${e.clientY-7}px;--f:${C[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),750)}},{passive:true});
+ // 8) peeking characters
+ const PK=[['#map','l','purple_point','골라 보세요!','62%'],['#tips','r','bow_orange','꿀팁 대방출!','30%'],['#how','r','hat_black','5단계면 끝!','62%']];
+ PK.forEach(([sel,side,ch,msg,top])=>{const sec=q(sel);if(!sec)return;if(getComputedStyle(sec).position==='static')sec.style.position='relative';sec.style.overflow='hidden';
+  const im=document.createElement('img');im.src=`char-${ch}.png`;im.alt='';im.className='peek-ch '+side;im.style.top=top;const bb=document.createElement('span');bb.className='peek-bub';bb.textContent=msg;bb.style.top=`calc(${top} - 30px)`;bb.style[side==='l'?'left':'right']='14px';
+  sec.append(im,bb);const o=new IntersectionObserver(es=>es.forEach(e=>{im.classList.toggle('on',e.isIntersecting);bb.classList.toggle('on',e.isIntersecting)}),{threshold:.35});o.observe(sec);
+  im.addEventListener('click',()=>{const m=['반가워요!','오늘도 화이팅!','저 찾았어요?','마이클 최고!','한 판 할래요?'];bb.textContent=m[Math.random()*m.length|0];bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');if(window.burst){const r=im.getBoundingClientRect();window.burst(r.left+r.width/2,r.top+30,30)}})});
+ if(q('#how .flow-grid img'))q('#how .flow-grid img').style.display='none';
+ // 9) logo x5 -> character parade
+ const brand=q('header.top .brand');let clicks=0,ct=0;if(brand)brand.addEventListener('click',e=>{clicks++;clearTimeout(ct);ct=setTimeout(()=>clicks=0,1200);if(clicks>=5){clicks=0;e.preventDefault();parade()}});
+ function parade(){if(q('.parade'))return;const p=document.createElement('div');p.className='parade';['purple_point','white_suit','bow_orange','hat_black','red_cover'].forEach((k,i)=>{const im=document.createElement('img');im.src=`char-${k}.png`;im.style.animationDelay=`${i*.35}s,${i*.1}s`;p.appendChild(im)});document.body.appendChild(p);setTimeout(()=>p.remove(),6200);try{toast('마이클 퍼레이드 등장!')}catch(e){}}
+ if(brand)brand.title='로고를 5번 연속 눌러 보세요';
+ // 10) marquee speeds up with scroll velocity
+ const tr=q('#marq');if(tr&&!RMx&&tr.getAnimations){let ly=scrollY,v=0;addEventListener('scroll',()=>{v=Math.min(6,Math.abs(scrollY-ly)/12);ly=scrollY},{passive:true});(function tick(){v*=.92;tr.getAnimations().forEach(a=>a.playbackRate=1+v);requestAnimationFrame(tick)})()}
 })();
 </script>
 </body>
