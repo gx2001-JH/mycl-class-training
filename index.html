@@ -594,6 +594,42 @@ body.cur a,body.cur button,body.cur .thumb,body.cur .c1,body.cur .c2{cursor:poin
 #cring.down{width:22px;height:22px}
 nav.cats{gap:2px}nav.cats a{padding:7px 10px;font-size:14px}
 @media (max-width:1500px){header.top .brand span{display:none}}
+
+/* ===== FLAT (no gradients) ===== */
+.hero{background:#0E5149}
+.glow,.disc{display:none}
+.hero-bg:before{mask-image:none;-webkit-mask-image:none}
+.cat{background:var(--bg)}
+.cat:before{mask-image:none;-webkit-mask-image:none;opacity:.6}
+#map{background:#FFE2A0}
+.roulette{background:#1F2A5C}
+.roulette:before{display:none}
+.slot{background:#2A3672;box-shadow:0 0 0 6px #1F2A5C,0 0 0 9px #FFD54F,0 18px 40px rgba(0,0,0,.35)}
+.slot .sthumb{background:#fff;box-shadow:none}
+.slot .sthumb:after{display:none}
+.slot .sthumb img[src*="logo"]{object-fit:contain;padding:18px}
+.slot .sname{text-shadow:none}
+.slot .suse{color:rgba(255,255,255,.85)}
+.slot .open{background:#FFD54F;color:#1F2A5C;border:2px solid #FFD54F;opacity:.45}
+.slot .open:after{display:none}
+.slot.done .open{opacity:1;box-shadow:none}
+.seat{background:#1E1E22}
+.seat:before{display:none}
+.game{background:#2B1A45}
+.arcade{background:#24163C;box-shadow:0 0 0 6px #2B1A45,0 0 0 9px #7CF0C5,0 18px 40px rgba(0,0,0,.4)}
+.g-start{background:rgba(26,15,46,.94)}
+.g-timer i{background:#FFD54F}
+footer{background:#0E5149}
+.bubble{background:#FFD54F}
+.who img{background:#0B3F39}
+#toTop{background:#0E5149}
+#progress{background:#FFD54F;box-shadow:none}
+.hero h1 em{background:none;-webkit-text-fill-color:#FFD54F;color:#FFD54F}
+.thumb:after,.card .shine,.map a:before,.open:after{background:none}
+/* character never overlaps the category roulette button */
+.cat .sec-head{padding-right:200px}
+.cat-char{right:0;top:-30px;height:140px}
+@media (max-width:960px){.cat .sec-head{padding-right:0}}
 </style>
 </head>
 <body>
