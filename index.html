@@ -540,13 +540,64 @@ header.top .brand img{background:transparent;padding:0;height:46px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:95}
 @media (max-width:960px){.map{grid-template-columns:1fr}.map .stack{display:none}.map .mtx{padding-right:40px}.flow:after,.cat .wm{display:none}.steps:before{display:none}.roulette .wrap{grid-template-columns:1fr}.roulette .peek{display:none}.slot{grid-template-columns:110px 1fr}.bubble{right:10%}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ===== FINAL HARMONY (overrides) ===== */
+body{background:#FFF8EC}
+/* header: light glass so it never merges with the green hero */
+header.top{background:rgba(255,250,240,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 6px 24px rgba(14,81,73,.08)}
+header.top .brand{color:#0E5149}
+header.top .brand img{background:none;padding:0}
+nav.cats a{color:#3E4A47}
+nav.cats a:hover,nav.cats a.on{background:#fff;border-color:#0E5149;color:#0E5149}
+nav.cats a.pt{color:#1F8A7E}
+nav.cats a.hl{background:#FFD54F;border-color:#0B2E2A;color:#0B2E2A}
+nav.cats .sep{background:rgba(0,0,0,.12)}
+.mypro{background:#fff;color:#0E5149;border-color:#0E5149}
+.mypro i{background:#B9EFD8}
+/* how-to: warm cream instead of second green band */
+.flow{background:#FFF3DE;background-image:radial-gradient(rgba(180,140,80,.18) 1.3px,transparent 1.3px);background-size:22px 22px;color:var(--ink);border-bottom:0}
+.flow:after{-webkit-text-stroke:2px rgba(224,161,0,.18)}
+.flow .sec-head h2{color:var(--ink)}
+.flow .sec-head p{color:#6B5A44}
+.flow .sec-head .no{background:#0E5149;color:#fff;border-color:#0E5149}
+.steps:before{border-top-color:rgba(0,0,0,.18)}
+.agenda a{background:#fff;color:var(--ink);border-color:#000}
+.agenda a small{color:#1F8A7E}
+.agenda a:hover{background:#FFFBF2;border-color:#000}
+/* map: soft sunshine */
+#map{background:linear-gradient(180deg,#FFE6A8,#FFD98A);border-top:0}
+/* roulette: deep navy (distinct from the green hero) */
+.roulette{background:radial-gradient(80% 120% at 15% 50%,#2B3473 0%,#1A1F45 60%,#121633 100%)}
+.roulette:before{background:radial-gradient(50% 70% at 85% 30%,rgba(255,213,79,.16),transparent 60%)}
+.slot{background:linear-gradient(160deg,#252B5C 0%,#141838 100%);box-shadow:0 0 0 6px #121633,0 0 0 9px #FFD54F,0 24px 60px rgba(0,0,0,.45),inset 0 0 40px rgba(143,205,242,.12)}
+.slot .sthumb{background:#141838}
+.rfilter button.on{color:#1A1F45}
+/* seat: charcoal */
+.seat{background:radial-gradient(90% 120% at 85% 50%,#2A2A2E,#151517 70%)}
+.seat .desks i.h{background:#FFD54F;border-color:#fff}
+.seat li b{background:#FFD54F;color:#111}
+/* tips: light again */
+.tips{background:#FFF3DE;color:var(--ink)}
+.tips .sec-head h2{color:var(--ink)}
+.tips .sec-head .no{background:#0E5149;color:#fff;border-color:#0E5149}
+/* sections separation */
+.cat,#map,.roulette,.seat,.game,.tips,footer{border-top:0}
+/* cursor: keep the real pointer visible, add a soft follower ring */
+body.cur,body.cur a,body.cur button,body.cur .thumb{cursor:auto}
+body.cur a,body.cur button,body.cur .thumb,body.cur .c1,body.cur .c2{cursor:pointer}
+#cdot{display:none}
+#cring{width:34px;height:34px;border:2px solid #fff;mix-blend-mode:difference;background:transparent;color:transparent}
+#cring.big{width:58px;height:58px;background:transparent;border-color:#fff}
+#cring.down{width:22px;height:22px}
+nav.cats{gap:2px}nav.cats a{padding:7px 10px;font-size:14px}
+@media (max-width:1500px){header.top .brand span{display:none}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="char-logo_light.png" alt="마이클 로고"><span>학급운영 연수</span></a>
+    <a class="brand" href="#top"><img src="char-logo.png" alt="마이클 로고"><span>학급운영 연수</span></a>
     <button class="mypro" id="mypro" title="실습 완료한 도구 수"><i id="proBar"></i><span>실습 <b id="proN">0</b>/<b id="proT">24</b></span></button>
     <nav class="cats" id="nav"></nav>
   </div>
