@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마이클로 하는 학급운영 · 연수 자료</title>
-<meta name="description" content="마이클 AI 업무도구로 만든 학급운영 도구 24종과 자리배치 프로그램을 상황별로 소개하는 연수 페이지">
+<meta name="description" content="마이클 AI 업무도구로 만든 학급운영 도구 25종과 자리배치 프로그램을 상황별로 소개하는 연수 페이지">
 <link rel="icon" href="char-logo.png">
 <style>
 @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -1252,7 +1252,7 @@ nav.cats a.hl:before,nav.cats a.hl:after{display:none !important;content:none !i
   </div>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <div class="kicks"><span class="kick"><i></i>마이클 AI 업무도구 연수 · 학급운영 파트</span><span class="kick k2"><i></i>24개 도구 전체 공개</span></div>
+      <div class="kicks"><span class="kick"><i></i>마이클 AI 업무도구 연수 · 학급운영 파트</span><span class="kick k2"><i></i>25개 도구 전체 공개</span></div>
       <h1>입력 몇 줄로<br><em>우리 반 양식</em>이<br>뚝딱!</h1>
       <p class="lead-rot">오늘은 <span class="drum" id="drum" aria-live="polite"><span class="dslot"></span><span class="dw"><span class="dl"></span></span></span> 만들어 볼까요?</p>
       <p class="lead">새 학기 첫 만남부터 학년 마무리까지, 담임 선생님이 1년 동안 쓰는 학급운영 양식을 마이클 맞춤 도구로 만들었어요. <b>우리 반 상황을 몇 줄 적으면</b> 그 내용이 칸칸이 들어간 <b>나만의 결과지</b>가 바로 나와요.</p>
@@ -1284,7 +1284,7 @@ nav.cats a.hl:before,nav.cats a.hl:after{display:none !important;content:none !i
   <div class="wrap">
     <div class="flow-grid">
       <div>
-        <div class="sec-head"><span class="no">START</span><h2>마이클 맞춤 도구, 이렇게 써요</h2><p>모든 도구는 같은 순서로 움직여요. 한 번만 익히면 24개 도구를 다 쓸 수 있어요.</p></div>
+        <div class="sec-head"><span class="no">START</span><h2>마이클 맞춤 도구, 이렇게 써요</h2><p>모든 도구는 같은 순서로 움직여요. 한 번만 익히면 25개 도구를 다 쓸 수 있어요.</p></div>
         <div class="steps">
           <div class="step"><b>로그인</b><span>마이클(mycl.io)에 로그인해요.</span></div>
           <div class="step"><b>도구 열기</b><span>아래 카드의 ‘도구 열기’를 눌러요.</span></div>
@@ -1308,7 +1308,7 @@ nav.cats a.hl:before,nav.cats a.hl:after{display:none !important;content:none !i
 <section class="mega" aria-label="연수 한눈에">
   <div class="row r1"><span>새 학기 첫 만남부터</span><span>새 학기 첫 만남부터</span><span>새 학기 첫 만남부터</span></div>
   <div class="row r2"><span>학년 마무리까지</span><span>학년 마무리까지</span><span>학년 마무리까지</span></div>
-  <div class="row r3"><span>24개 도구 <i class="st">★</i> 6가지 상황 <i class="st">★</i> 입력 몇 줄</span><span>24개 도구 <i class="st">★</i> 6가지 상황 <i class="st">★</i> 입력 몇 줄</span></div>
+  <div class="row r3"><span>25개 도구 <i class="st">★</i> 6가지 상황 <i class="st">★</i> 입력 몇 줄</span><span>25개 도구 <i class="st">★</i> 6가지 상황 <i class="st">★</i> 입력 몇 줄</span></div>
   <img class="mch" src="char-white_suit.png" alt="">
   <span class="mlabel">스크롤해 보세요</span>
 </section>
@@ -1666,7 +1666,7 @@ const proN=document.getElementById('proN'),proT=document.getElementById('proT'),
 function syncDone(){document.querySelectorAll('.card[data-s]').forEach(c=>c.classList.toggle('done',done.has(c.dataset.s)));proN.textContent=done.size;proBar.style.width=(done.size/TOOLS.length*100)+'%';try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}}
 syncDone();
 document.addEventListener('click',e=>{
-  const d=e.target.closest('.done-btn');if(d){const c=d.closest('.card'),k=c.dataset.s;if(done.has(k)){done.delete(k);toast('실습 표시를 지웠어요')}else{done.add(k);burst(e.clientX,e.clientY,40);toast(done.size===TOOLS.length?'24개 도구를 모두 실습했어요!':`좋아요! ${done.size}개째 실습 완료`);if(done.size===TOOLS.length)burst(innerWidth/2,innerHeight/3,200)}syncDone();return}
+  const d=e.target.closest('.done-btn');if(d){const c=d.closest('.card'),k=c.dataset.s;if(done.has(k)){done.delete(k);toast('실습 표시를 지웠어요')}else{done.add(k);burst(e.clientX,e.clientY,40);toast(done.size===TOOLS.length?'25개 도구를 모두 실습했어요!':`좋아요! ${done.size}개째 실습 완료`);if(done.size===TOOLS.length)burst(innerWidth/2,innerHeight/3,200)}syncDone();return}
   const cp=e.target.closest('.copy-btn');if(cp){const url=URL_(cp.closest('.card').dataset.s);(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('도구 주소를 복사했어요'),()=>{prompt('도구 주소',url)});return}
 });
 document.getElementById('mypro').addEventListener('click',()=>{const next=TOOLS.find(t=>!done.has(String(t.s)));if(!next){toast('모든 도구를 실습했어요!');return}const c=document.querySelector(`.card[data-s="${next.s}"]`);c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');toast(`다음 실습 추천: ${next.n}`)});
@@ -1905,7 +1905,7 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
   if(!RMx&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;qa('.shp',hb).forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${-mx*40*d}px,${-my*30*d}px)`})})}
  // 3) spinning sticker badge
  const art=q('.hero-art');if(art){const b=document.createElement('a');b.className='badge-spin';b.href='#game';b.title='마이클 오락실로!';
-  b.innerHTML='<svg viewBox="0 0 130 130"><defs><path id="bcp" d="M65,65 m-47.5,0 a47.5,47.5 0 1,1 95,0 a47.5,47.5 0 1,1 -95,0"/></defs><circle class="ring" cx="65" cy="65" r="62"/><text dominant-baseline="central"><textPath href="#bcp" textLength="296" lengthAdjust="spacing">MYCL · 학급운영 · 24 TOOLS · 오락실 GO · </textPath></text></svg><span class="core">GO!</span>';art.appendChild(b)}
+  b.innerHTML='<svg viewBox="0 0 130 130"><defs><path id="bcp" d="M65,65 m-47.5,0 a47.5,47.5 0 1,1 95,0 a47.5,47.5 0 1,1 -95,0"/></defs><circle class="ring" cx="65" cy="65" r="62"/><text dominant-baseline="central"><textPath href="#bcp" textLength="296" lengthAdjust="spacing">MYCL · 학급운영 · 25 TOOLS · 오락실 GO · </textPath></text></svg><span class="core">GO!</span>';art.appendChild(b)}
  // 4) headline letters pop in
  const h1=q('.hero h1');if(h1&&!RMx){let i=0;const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')wrap(c)})};wrap(h1)}
  // 5) section title highlighter
