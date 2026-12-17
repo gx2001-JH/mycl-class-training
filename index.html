@@ -1272,6 +1272,9 @@ nav.cats a.hl:before,nav.cats a.hl:after{display:none !important;content:none !i
 .card .thumb{overflow:hidden;border-radius:20px 20px 0 0}
 .card .body{border-radius:0 0 20px 20px}
 .card:before{left:22px;right:22px;top:-2px;height:6px;border-radius:0 0 8px 8px}
+.jstop .jpol .jzoom{position:absolute;left:50%;top:58px;transform:translate(-50%,-50%) scale(.9);z-index:2;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:rgba(31,31,36,.82);padding:5px 10px 5px 26px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:13px;background-position:9px 50%}
+.jstop .jpol:hover .jzoom,.jstop .jpol:focus-visible .jzoom{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (hover:none){.jstop .jpol .jzoom{opacity:.92;transform:translate(-50%,-50%) scale(.85)}}
 </style>
 </head>
 <body>
@@ -1386,7 +1389,7 @@ nav.cats a.hl:before,nav.cats a.hl:after{display:none !important;content:none !i
 
 <section class="chain" id="chain">
   <div class="wrap">
-    <div class="sec-head"><span class="no">PART 3</span><h2>도구를 이어 쓰면, 지도가 됩니다</h2><p>앞 도구의 결과를 다음 도구로 넘기는 11가지 흐름이에요. 상황을 고르고, 사진이나 ‘도구 열기’를 누르면 마이클 도구가 바로 열려요.</p></div>
+    <div class="sec-head"><span class="no">PART 3</span><h2>도구를 이어 쓰면, 지도가 됩니다</h2><p>앞 도구의 결과를 다음 도구로 넘기는 11가지 흐름이에요. 상황을 고르고, 사진을 누르면 결과 미리보기, ‘도구 열기’를 누르면 마이클 도구에서 바로 실습할 수 있어요.</p></div>
     <div class="chain-wrap"><div class="chain-tabs" id="chainTabs"></div>
     <div class="chain-card" id="chainCard"></div></div>
   </div>
@@ -1599,7 +1602,7 @@ const CSEL={"891": [8], "901": [5], "890": [1, 5], "892": [4], "893": [3], "894"
   let road='';
   c.steps.forEach((st,k)=>{
    const t=tool(st.s);
-   road+=`<div class="jstop" data-k="${k}" style="--k:${k*2};--r:${R[k%5]}deg"><span class="jn">${k+1}</span><a class="jpol" data-s="${st.s}" href="https://mycl.io/tool/custom-tool?seq=${st.s}" target="_blank" rel="noopener" title="${t.n} 도구 열기"><img src="img-${st.s}_1.jpg" alt="${t.n} 예시" loading="lazy"${t.land?' class="land"':''}><b>${t.n}</b></a><div class="jbtns"><button type="button" class="jcopy" data-k="${k}">입력 복사</button><a class="jopen" href="https://mycl.io/tool/custom-tool?seq=${st.s}" target="_blank" rel="noopener">도구 열기 ↗</a></div><div class="jdo">${st.d}</div></div>`;
+   road+=`<div class="jstop" data-k="${k}" style="--k:${k*2};--r:${R[k%5]}deg"><span class="jn">${k+1}</span><a class="jpol" data-s="${st.s}" href="#" role="button" title="${t.n} 결과 미리보기"><i class="jzoom">미리보기</i><img src="img-${st.s}_1.jpg" alt="${t.n} 예시" loading="lazy"${t.land?' class="land"':''}><b>${t.n}</b></a><div class="jbtns"><button type="button" class="jcopy" data-k="${k}">입력 복사</button><a class="jopen" href="https://mycl.io/tool/custom-tool?seq=${st.s}" target="_blank" rel="noopener">도구 열기 ↗</a></div><div class="jdo">${st.d}</div></div>`;
    if(k<n-1) road+=`<div class="jlink" style="--k:${k*2+1}" title="${st.p.replace(/<[^>]+>/g,'')}"><span class="jtag"><small>넘겨 줘요</small>${key(st)}</span><span class="jarw"><span class="jdot"></span></span></div>`;
   });
   const last=c.steps[n-1]; let j=0;
@@ -1623,10 +1626,10 @@ const mq=TOOLS.map(t=>`<span>${t.n}</span>`).join('')+'<span>마이클 자리배
 // lightbox
 const lb=document.getElementById('lb'), lbP=document.getElementById('lbPages');
 document.addEventListener('click',e=>{
-  const th=e.target.closest('.thumb[data-s]'); if(!th) return;
+  const th=e.target.closest('.thumb[data-s],.jpol[data-s]'); if(!th) return; e.preventDefault();
   const t=TOOLS.find(x=>x.s==th.dataset.s);
-  const ins=INPUTS[t.s]||[];
-  document.getElementById('lbTitle').textContent=`${t.n} · 입력 → 결과 ${t.p}쪽`;
+  const ins=th.classList.contains('jpol')?[]:(INPUTS[t.s]||[]);
+  document.getElementById('lbTitle').textContent=ins.length?`${t.n} · 입력 → 결과 ${t.p}쪽`:`${t.n} · 결과 ${t.p}쪽 미리보기`;
   document.getElementById('lbOpen').href=URL_(t.s);
   const inpg=ins.length?`<div class="inpg"><div class="rings">${'<i></i>'.repeat(9)}</div><div class="hd"><span class="chip">선생님이 입력한 내용</span><h4>${esc(t.n)}</h4><div class="sub">아래처럼 입력하면, 다음 장의 결과지가 만들어져요</div></div><ol>${ins.map((r,i)=>`<li><b><em>${i+1}</em>${esc(r[0])}</b><span>${esc(r[1])}</span><button type="button" class="cpi" data-v="${i}">복사</button></li>`).join('')}</ol><button type="button" class="cpall">입력 내용 전체 복사</button><button class="go" type="button">이 입력으로 만든 결과지 보기<span>→</span></button></div>`:'';
   lbP.innerHTML=inpg+Array.from({length:t.p},(_,i)=>`<img${t.land?' class="land"':''} src="img-${t.s}_${i+1}.jpg" alt="${t.n} 결과 ${i+1}쪽">`).join('');
@@ -1749,7 +1752,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   document.body.classList.add('cur');const dot=document.createElement('div'),ring=document.createElement('div');dot.id='cdot';ring.id='cring';document.body.append(dot,ring);
   let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
   (function f(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(f)})();
-  document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,.thumb,.c1,.c2');ring.classList.toggle('big',!!t);ring.textContent=t?(t.closest('.thumb')?'보기':t.closest('.open,.big-open')?'열기':t.closest('.c1,.c2')?'클릭!':''):''});
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,.thumb,.c1,.c2');ring.classList.toggle('big',!!t);ring.textContent=t?(t.closest('.thumb,.jpol')?'보기':t.closest('.open,.big-open,.jopen')?'열기':t.closest('.c1,.c2')?'클릭!':''):''});
   addEventListener('mousedown',()=>ring.classList.add('down'));addEventListener('mouseup',()=>ring.classList.remove('down'));
 }
 addEventListener('click',e=>{const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650)});
