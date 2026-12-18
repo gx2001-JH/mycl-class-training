@@ -7,22 +7,50 @@ async function init(db) {
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS scores(id INTEGER PRIMARY KEY AUTOINCREMENT, sess TEXT NOT NULL, name TEXT NOT NULL, score INTEGER NOT NULL, words INTEGER NOT NULL DEFAULT 0, combo INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL)"),
     db.prepare("CREATE INDEX IF NOT EXISTS i_scores ON scores(sess, score DESC)"),
-    db.prepare("CREATE TABLE IF NOT EXISTS likes(sess TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sess, k))")
+    db.prepare("CREATE TABLE IF NOT EXISTS likes(sess TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sess, k))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS rounds(sess TEXT PRIMARY KEY, no INTEGER NOT NULL DEFAULT 0, start_at INTEGER NOT NULL DEFAULT 0, dur INTEGER NOT NULL DEFAULT 60)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS live(sess TEXT NOT NULL, name TEXT NOT NULL, no INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL, PRIMARY KEY(sess, name))")
   ]);
   ready = true;
+}
+// 함께 하기: 지금 판(번호 · 시작 시각)과 참가자들의 실시간 점수
+// 같은 방의 답은 잠깐(1.5초) 재사용한다. 사람이 늘어도 DB 읽기는 거의 늘지 않는다.
+const TC = new Map(), FC = new Map();
+async function together(db, sess, fresh) {
+  const now = Date.now(), c = TC.get(sess);
+  if (!fresh && c && now - c.t < 1500) return { ...c.v, now };
+  const [rd, lv] = await db.batch([
+    db.prepare("SELECT no, start_at, dur FROM rounds WHERE sess=?1").bind(sess),
+    db.prepare("SELECT name, no, score, done, ts FROM live WHERE sess=?1 AND ts > ?2 ORDER BY score DESC LIMIT 120").bind(sess, now - 180000)
+  ]);
+  const round = rd.results[0] || { no: 0, start_at: 0, dur: 60 };
+  const live = lv.results.map(r => ({ name: r.name, no: r.no, score: r.score, done: r.done, on: r.ts > now - 40000 ? 1 : 0 }));
+  // 인원이 많을수록 각자 덜 자주 묻게 한다(모두 합쳐 1초에 10번 안팎)
+  const n = live.filter(r => r.on).length;
+  const v = { round, live, iv: Math.max(2500, Math.min(12000, n * 100)) };
+  if (TC.size > 200) TC.clear();
+  TC.set(sess, { t: now, v });
+  return { ...v, now };
 }
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return J({ ok: false, err: 'no-db' }, 503);
   try {
     await init(env.DB);
-    const sess = clean(new URL(request.url).searchParams.get('s'), 24) || 'main';
+    const q = new URL(request.url).searchParams;
+    const sess = clean(q.get('s'), 24) || 'main';
+    if (q.get('l')) return J({ ok: true, sess, ...(await together(env.DB, sess)) });
+    const fc = FC.get(sess);
+    if (fc && Date.now() - fc.t < 3000) return J({ ...fc.v, ...(await together(env.DB, sess)) });
     const [top, cnt, likes] = await env.DB.batch([
       env.DB.prepare("SELECT name, MAX(score) AS score, MAX(words) AS words, MAX(combo) AS combo, COUNT(*) AS plays FROM scores WHERE sess=?1 GROUP BY name ORDER BY score DESC, MIN(ts) ASC LIMIT 30").bind(sess),
       env.DB.prepare("SELECT COUNT(DISTINCT name) AS n, COUNT(*) AS plays FROM scores WHERE sess=?1").bind(sess),
       env.DB.prepare("SELECT k, n FROM likes WHERE sess=?1").bind(sess)
     ]);
     const lk = {}; for (const r of likes.results) lk[r.k] = r.n;
-    return J({ ok: true, sess, top: top.results, players: cnt.results[0]?.n || 0, plays: cnt.results[0]?.plays || 0, likes: lk });
+    const v = { ok: true, sess, top: top.results, players: cnt.results[0]?.n || 0, plays: cnt.results[0]?.plays || 0, likes: lk };
+    if (FC.size > 200) FC.clear();
+    FC.set(sess, { t: Date.now(), v });
+    return J({ ...v, ...(await together(env.DB, sess)) });
   } catch (e) { return J({ ok: false, err: 'db-error' }, 500); }
 }
 export async function onRequestPost({ request, env }) {
@@ -38,10 +66,31 @@ export async function onRequestPost({ request, env }) {
       const r = await env.DB.prepare("SELECT n FROM likes WHERE sess=?1 AND k=?2").bind(sess, k).first();
       return J({ ok: true, n: r?.n || 1 });
     }
+    if (b.op === 'start') {
+      const now = Date.now();
+      const cur = await env.DB.prepare("SELECT no, start_at, dur FROM rounds WHERE sess=?1").bind(sess).first();
+      if (cur && now < cur.start_at + cur.dur * 1000) return J({ ok: false, err: 'running', ...(await together(env.DB, sess)) }, 409);
+      const t0 = await together(env.DB, sess, true);
+      await env.DB.prepare("INSERT INTO rounds(sess, no, start_at, dur) VALUES(?1, 1, ?2, 60) ON CONFLICT(sess) DO UPDATE SET no = no + 1, start_at = excluded.start_at, dur = 60").bind(sess, now + Math.max(8000, t0.iv + 4500)).run();
+      return J({ ok: true, ...(await together(env.DB, sess, true)) });
+    }
+    if (b.op === 'live') {
+      const nm = clean(b.name, 12);
+      if (!nm) return J({ ok: false, err: 'bad-input' }, 400);
+      if (b.wait) {
+        await env.DB.prepare("INSERT INTO live(sess, name, no, score, done, ts) VALUES(?1, ?2, 0, 0, 0, ?3) ON CONFLICT(sess, name) DO UPDATE SET ts = excluded.ts").bind(sess, nm, Date.now()).run();
+      } else {
+        const no = Math.floor(Number(b.no)), sc = Math.floor(Number(b.score));
+        if (!Number.isFinite(no) || no < 1 || no > 9999 || !Number.isFinite(sc) || sc < 0 || sc > 300000) return J({ ok: false, err: 'bad-input' }, 400);
+        await env.DB.prepare("INSERT INTO live(sess, name, no, score, done, ts) VALUES(?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(sess, name) DO UPDATE SET no = excluded.no, score = excluded.score, done = excluded.done, ts = excluded.ts").bind(sess, nm, no, sc, b.done ? 1 : 0, Date.now()).run();
+      }
+      return J({ ok: true, ...(await together(env.DB, sess)) });
+    }
     const name = clean(b.name, 12);
     const score = Math.floor(Number(b.score)), words = Math.floor(Number(b.words)) || 0, combo = Math.floor(Number(b.combo)) || 0;
     if (!name || !Number.isFinite(score) || score < 0 || score > 300000 || words < 0 || words > 500 || combo < 0 || combo > 500) return J({ ok: false, err: 'bad-input' }, 400);
     await env.DB.prepare("INSERT INTO scores(sess, name, score, words, combo, ts) VALUES(?1, ?2, ?3, ?4, ?5, ?6)").bind(sess, name, score, words, combo, Date.now()).run();
+    FC.delete(sess);
     const rk = await env.DB.prepare("SELECT COUNT(*) + 1 AS r FROM (SELECT MAX(score) AS m FROM scores WHERE sess=?1 GROUP BY name) WHERE m > ?2").bind(sess, score).first();
     return J({ ok: true, rank: rk?.r || 1 });
   } catch (e) { return J({ ok: false, err: 'db-error' }, 500); }
