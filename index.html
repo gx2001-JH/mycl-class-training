@@ -966,7 +966,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
           <div class="b"><i>콤보</i><b id="hCombo">0</b></div>
           <div class="b"><i>남은 시간</i><b id="hTime">60</b></div>
           <div class="gauge"><span id="hGauge"></span><em>칼퇴 게이지</em></div>
-          <button class="btn sm" id="sndBtn" type="button">효과음 켬</button><button class="btn sm musBtn" type="button">♪ 음악 켬</button>
+          <button class="btn sm" id="sndBtn" type="button">효과음 켬</button><button class="btn sm musBtn" type="button" hidden>♪ 음악 켬</button>
         </div>
         <div class="ground"></div>
         <img class="gchar" id="gchar" src="char-hat_black.png" alt="">
@@ -989,7 +989,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
         <div class="rh"><span class="dot" id="rDot"></span><h3 id="rH">최고 기록 랭킹</h3><button class="btn sm" id="boardBtn" type="button">크게 보기</button></div>
         <div class="rs"><span id="rMode">연결 확인 중…</span><span id="rCnt"></span></div><div class="rt" id="rTabs" hidden><button type="button" data-v="round">이번 판</button><button type="button" data-v="best">최고 기록</button></div>
         <ol class="rl" id="rList"><span class="empty">아직 기록이 없어요.<br>첫 번째 주인공이 되어 보세요!</span></ol>
-        <div class="rf"><button class="btn sm ye" id="hostBtn2" type="button" hidden>모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button">♪ 음악 켬</button><button class="btn sm" id="hostKey" type="button">진행자</button><span class="hf" id="hostForm" hidden><input id="hostPw" type="password" inputmode="numeric" maxlength="12" placeholder="진행자 비밀번호" autocomplete="off" aria-label="진행자 비밀번호"><button class="btn sm ye" id="hostOk" type="button">확인</button></span><span style="font-size:12.5px;font-weight:700;color:var(--sub);flex-basis:100%;text-align:center">방 코드 <b id="sessLb"></b></span></div>
+        <div class="rf"><button class="btn sm ye" id="hostBtn2" type="button" hidden>모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" hidden>♪ 음악 켬</button><button class="btn sm" id="hostKey" type="button">진행자</button><span class="hf" id="hostForm" hidden><input id="hostPw" type="password" inputmode="numeric" maxlength="12" placeholder="진행자 비밀번호" autocomplete="off" aria-label="진행자 비밀번호"><button class="btn sm ye" id="hostOk" type="button">확인</button></span><span style="font-size:12.5px;font-weight:700;color:var(--sub);flex-basis:100%;text-align:center">방 코드 <b id="sessLb"></b></span></div>
       </aside>
     </div>
   </div>
@@ -1316,7 +1316,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 </footer>
 <button id="toTop" type="button" aria-label="맨 위로"><img src="char-logo_icon.png" alt=""></button>
 
-<div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" style="color:var(--ink);position:absolute;right:120px;top:18px">♪ 음악 켬</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
+<div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" hidden style="color:var(--ink);position:absolute;right:120px;top:18px">♪ 음악 켬</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
 <div id="vm"><div class="vb"><span id="vmT"></span><a class="btn sm" id="vmNew" target="_blank" rel="noopener" style="color:var(--ink)">새 탭에서 열기 ↗</a><button class="btn sm" id="vmX" type="button" style="color:var(--ink)">닫기 ✕</button></div><div class="fr"><iframe id="vmF" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>
 <canvas id="fx"></canvas><div id="toast"></div>
 
@@ -1522,11 +1522,12 @@ $('#sessLb').textContent=SESS;
 const API='/api/p1'; let ONLINE=false, ME=null, lastTop=[];
 let HOSTK='';try{HOSTK=sessionStorage.getItem('p1hk')||''}catch(e){}
 let HOSTMODE=!!HOSTK;
+const RK={idle:0,sig:''};   // 랭킹이 그대로면 덜 자주 묻는다(5초 → 20초 → 60초)
 const TG={joined:false,round:{no:0,start_at:0,dur:60},live:[],off:0,rtt:1e9,iv:2500,seen:-1,view:'best',viewNo:0,hostNo:0,finNo:0,lastPing:0,joinAt:0,visAt:Date.now(),myFinal:null,late:12000};
 const LK='p1r_'+SESS;
 const localTop=()=>{try{const a=JSON.parse(localStorage.getItem(LK)||'[]');const m={};a.forEach(r=>{if(!m[r.name]||m[r.name].score<r.score)m[r.name]=r});return Object.values(m).sort((a,b)=>b.score-a.score).slice(0,30)}catch(e){return[]}};
 async function loadRank(){
-  try{const t0=Date.now();const r=await fetch(API+'?s='+encodeURIComponent(SESS),{cache:'no-store'});const j=await r.json();if(!j.ok)throw 0;ONLINE=true;lastTop=j.top||[];LIKES=j.likes||{};try{tgTake(j,t0,Date.now())}catch(e){}paintRank(j.players,j.plays);const n=$('#likeN');if(n)n.textContent=LIKES[CASES[CI].id]||0}
+  try{const t0=Date.now();const r=await fetch(API+'?s='+encodeURIComponent(SESS),{cache:'no-store'});const j=await r.json();if(!j.ok)throw 0;ONLINE=true;lastTop=j.top||[];LIKES=j.likes||{};try{tgTake(j,t0,Date.now())}catch(e){}{const sg=JSON.stringify([j.top,j.round&&j.round.no,(j.live||[]).length]);RK.idle=sg===RK.sig?RK.idle+1:0;RK.sig=sg}paintRank(j.players,j.plays);const n=$('#likeN');if(n)n.textContent=LIKES[CASES[CI].id]||0}
   catch(e){ONLINE=false;lastTop=localTop();paintRank(lastTop.length)}
 }
 function paintRank(players,plays){
@@ -1554,7 +1555,7 @@ async function like(k){
   try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'like',s:SESS,k})});const j=await r.json();if(j.ok){LIKES[k]=j.n;const n=$('#likeN');if(n&&CASES[CI].id===k)n.textContent=j.n}}catch(e){}
 }
 $('#boardBtn').onclick=()=>{$('#board').classList.add('on');loadRank()};$('#boardX').onclick=()=>$('#board').classList.remove('on');
-let softN=0;setInterval(()=>{if(document.hidden)return;const b=$('#board').classList.contains('on');if(!(b||gameVis()))return;if(G.run&&G.tg)return;if((TG.joined||HOSTMODE)&&(++softN%4))return;loadRank()},5000);
+let softN=0;setInterval(()=>{if(document.hidden)return;const b=$('#board').classList.contains('on');if(!(b||gameVis()))return;if(G.run&&G.tg)return;softN++;if(TG.joined||HOSTMODE){if(softN%4)return}else if(!b&&!G.run){const ph=tgPhase();if(ph!=='count'&&ph!=='run'&&softN%(RK.idle<6?1:RK.idle<24?4:12))return}loadRank()},5000);
 
 /* ---------- 산성비 게임 ---------- */
 const W1=['마이클','한글','공문','행발','창체','세특','급식','퇴근','칼퇴','상장','삽입','편집','도구','기안','양식','표','연수','담임','수업','삽화','동아리','협의록','계획서','보고서','템플릿','드래그','재생성','수련회','학급','상담'];
@@ -1757,11 +1758,11 @@ $('#hostPw').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Ente
 /* ---------- 배경 음악 (직접 지은 가락을 브라우저에서 합성) ---------- */
 const MUS={mode:null,step:0,next:0,g:null,nz:null,iv:0,pref:null};
 try{MUS.pref=localStorage.getItem('p1mus')}catch(e){}
-const musWant=()=>MUS.pref!=null?MUS.pref==='1':(HOSTMODE||!TG.joined);   // 함께 하기 참가자는 기본 꺼짐(진행자 화면에서만 울리게)
+const musWant=()=>HOSTMODE&&MUS.pref!=='0';   // 배경 음악은 진행자 화면에서만 울리고, 진행자만 켜고 끈다
 const mf=m=>440*Math.pow(2,(m-69)/12);
 function musCtx(){
   try{G.ac=G.ac||new (window.AudioContext||window.webkitAudioContext)();if(G.ac.state==='suspended')G.ac.resume();
-    if(!MUS.g){const ac=G.ac;MUS.g=ac.createGain();MUS.g.gain.value=0;const c=ac.createDynamicsCompressor();MUS.g.connect(c);c.connect(ac.destination);
+    if(!MUS.g){const ac=G.ac;MUS.g=ac.createGain();MUS.g.gain.value=0;const c=ac.createDynamicsCompressor();c.threshold.value=-16;c.knee.value=10;c.ratio.value=8;c.attack.value=.004;c.release.value=.16;const og=ac.createGain();og.gain.value=.86;MUS.g.connect(c);c.connect(og);og.connect(ac.destination);
       const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.nz=b}
     return G.ac}catch(e){return null}
 }
@@ -1769,14 +1770,14 @@ function mTone(t,m,d,type,v,cut){const ac=G.ac,o=ac.createOscillator(),g=ac.crea
 function mKick(t,v){const ac=G.ac,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.2)}
 function mNz(t,d,v,type,fq){const ac=G.ac,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=MUS.nz;f.type=type;f.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MUS.g);s.start(t);s.stop(t+d+.03)}
 const SONG={
-  lobby:{bpm:104,vol:.8,ch:[[53,57,60],[50,53,57],[46,50,53],[48,52,55]],
+  lobby:{bpm:104,vol:2.4,ch:[[53,57,60],[50,53,57],[46,50,53],[48,52,55]],
     step(t,s,bar,sd){const c=this.ch[bar%4],r=c[0]-12;
       if(s===0||s===8)mKick(t,.5);if(s===4||s===12)mNz(t,.09,.15,'bandpass',1800);if(s%2===0)mNz(t,.03,.05,'highpass',7000);
       if(s===0||s===6||s===10)mTone(t,r,sd*2.6,'triangle',.3);if(s===14)mTone(t,r+7,sd*1.5,'triangle',.22);
       const ar=[c[0],c[1],c[2],c[1]];if(s%4===2)mTone(t,ar[(s>>2)%4]+24,.24,'square',.065,2400);
       if(s===3||s===11)c.forEach(m=>mTone(t,m+12,.17,'sawtooth',.034,1600));
       if(bar%4===3&&s>=12)mTone(t,c[2]+24+(s-12),.1,'square',.05,2600)}},
-  game:{bpm:132,vol:.9,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+  game:{bpm:132,vol:2.4,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
     mel:[[76,0,81,0,79,76,0,74,76,0,0,72,74,0,76,0],[77,0,81,0,79,77,0,72,74,0,0,77,76,0,74,0],[76,0,79,0,84,0,79,76,74,0,76,0,79,0,0,0],[74,0,79,0,83,0,79,74,71,0,74,0,79,0,81,83]],
     step(t,s,bar,sd,hot){const c=this.ch[bar%4],r=c[0]-12;
       if(s%4===0)mKick(t,.55);if(s===4||s===12)mNz(t,.1,.2,'bandpass',1900);if(s%2===0||hot)mNz(t,.025,s%4===2?.08:.045,'highpass',7500);
@@ -1785,7 +1786,7 @@ const SONG={
       if(s===0)c.forEach(x=>mTone(t,x+12,sd*6,'triangle',.05))}}
 };
 function musTick(){
-  if(!MUS.mode||!G.ac)return;const ac=G.ac,S=SONG[MUS.mode];
+  if(!MUS.mode||!G.ac)return;const ac=G.ac,S=SONG[MUS.mode];if(ac.state==='suspended'){try{ac.resume()}catch(e){}return}
   const hot=MUS.mode==='game'&&(G.run?(G.dur-(performance.now()-G.t0)/1000)<15:(tgPhase()==='run'&&TG.round.start_at+TG.round.dur*1000-sNow()<15000));
   const sd=60/(S.bpm*(hot?1.12:1))/4;
   if(MUS.next<ac.currentTime)MUS.next=ac.currentTime+.05;
@@ -1804,13 +1805,14 @@ function musAuto(){
   let m=null;
   if(!document.hidden&&(gameVis()||$('#board').classList.contains('on'))){
     const ph=tgPhase();
-    if(G.run||MUS.cd)m='game';else if(HOSTMODE)m=(ph==='count'||ph==='run')?'game':'lobby';
+    if(HOSTMODE)m=(G.run||MUS.cd||ph==='count'||ph==='run')?'game':'lobby';
   }
   musSet(m);
-  const lb='♪ 음악 '+(musWant()?'켬':'끔');$$('.musBtn').forEach(b=>{b.textContent=lb;b.classList.toggle('off',!musWant())});
+  const lb='♪ 음악 '+(musWant()?'켬':'끔');$$('.musBtn').forEach(b=>{b.hidden=!HOSTMODE;b.textContent=lb;b.classList.toggle('off',!musWant())});
 }
 $$('.musBtn').forEach(b=>b.onclick=()=>{MUS.pref=musWant()?'0':'1';try{localStorage.setItem('p1mus',MUS.pref)}catch(e){}if(MUS.pref==='1')musCtx();musAuto()});
 document.addEventListener('visibilitychange',musAuto);
+document.addEventListener('pointerdown',()=>{if(HOSTMODE&&musWant()){musCtx();musAuto()}},true);
 
 setInterval(()=>{musAuto();if(!document.hidden&&(gameVis()||$('#board').classList.contains('on'))&&(TG.round.no||TG.joined||HOSTMODE))tgPaint()},1000);
 hostUI();tgPaint();tgLoop();musAuto();
