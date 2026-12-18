@@ -32,6 +32,8 @@ async function together(db, sess, fresh) {
   TC.set(sess, { t: now, v });
   return { ...v, now };
 }
+// 진행자 비밀번호: Pages 환경 변수 HOST_PW 가 있으면 그 값, 없으면 기본값
+const hostOk = (b, env) => String(b.k == null ? '' : b.k) === String(env.HOST_PW || '1234');
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return J({ ok: false, err: 'no-db' }, 503);
   try {
@@ -66,7 +68,9 @@ export async function onRequestPost({ request, env }) {
       const r = await env.DB.prepare("SELECT n FROM likes WHERE sess=?1 AND k=?2").bind(sess, k).first();
       return J({ ok: true, n: r?.n || 1 });
     }
+    if (b.op === 'host') return J({ ok: hostOk(b, env) });
     if (b.op === 'start') {
+      if (!hostOk(b, env)) return J({ ok: false, err: 'auth' }, 403);
       const now = Date.now();
       const cur = await env.DB.prepare("SELECT no, start_at, dur FROM rounds WHERE sess=?1").bind(sess).first();
       if (cur && now < cur.start_at + cur.dur * 1000) return J({ ok: false, err: 'running', ...(await together(env.DB, sess)) }, 409);
