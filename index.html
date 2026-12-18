@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>찐 마이클 활용법 | 1부 중등 우수 사례 · 2부 학급 운영 실습</title>
-<meta name="description" content="교사를 가장 잘 아는 AI, 찐 마이클 활용법 1부. 산성비 게임으로 시작하는 중등 우수 사례.">
+<title>찐 마이클 활용법 | 1부 중등 사례 · 2부 학급 운영 실습</title>
+<meta name="description" content="교사를 가장 잘 아는 AI, 찐 마이클 활용법 1부. 산성비 게임으로 시작하는 중등 사례.">
 <link rel="icon" href="char-logo.png">
 <style>
 @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -634,6 +634,12 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 .ovc{max-width:600px}
 .ovc .nm .btn{white-space:nowrap}
 .ovc .nm input{width:190px}
+/* 진행자 비밀번호 · 음악 버튼 */
+.rank .rf{gap:6px}
+.rank .rf .hf{display:flex;gap:5px;align-items:center}
+.rank .rf .hf input{font:inherit;font-weight:800;font-size:13px;width:118px;border:2px solid var(--ink);border-radius:99px;padding:3px 10px;text-align:center;outline:none}
+.musBtn.off{opacity:.6}
+.hud .musBtn,.hud #sndBtn{white-space:nowrap}
 /* ===== 도입 PT : 어두운 무대 위의 큰 글자 ===== */
 .pt{background:#06080C;color:#fff;--mint:#2EF2C0;overflow:hidden}
 .pt>.wrap{justify-content:center;gap:clamp(8px,1.6vh,18px)}
@@ -913,7 +919,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 <body>
 <div id="prog"></div>
 <header class="top"><div class="wrap in">
-  <a class="logo" href="#top"><img src="char-logo.png" alt="마이클"><span>1부 · 중등 우수 사례</span></a>
+  <a class="logo" href="#top"><img src="char-logo.png" alt="마이클"><span>1부 · 중등 사례</span></a>
   <nav>
     <a href="#game">산성비</a><a href="#why">왜 마이클</a><a href="#cases">사례</a><a href="#bridge">문제 정의</a>
     <button class="ic" id="fsBtn" title="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1E1E1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -925,7 +931,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <div class="kicks"><span class="kick"><i></i>마이클 AI 업무도구 연수 · 1부 중등 우수 사례</span><span class="kick k2"><i></i>실제로 써 본 사례 12가지</span></div>
+      <div class="kicks"><span class="kick"><i></i>마이클 AI 업무도구 연수 · 1부 중등 사례</span><span class="kick k2"><i></i>실제로 써 본 사례 12가지</span></div>
       <h1>교사를 가장<br>잘 아는 AI,<br><em>찐 마이클</em> 활용법</h1>
       <p class="lead-rot">오늘은 <span class="drum" id="drum" aria-live="polite"><span class="dw"><span class="dl"></span></span></span> 5분 만에 끝내 볼까요?</p>
       <p class="hlead">한글 문서 그대로, 우리 학교 양식 그대로. 중학교 현장에서 <b>실제로 써 본 마이클 사례</b>를 흐름으로 따라가 봅니다. 산성비로 몸을 풀고, 1부 사례를 본 뒤, 2부에서 직접 실습해요.</p>
@@ -941,7 +947,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
       <a class="tag t3" href="#cases" data-case="h1" style="--tc:#C4EBD9"><span class="ti" data-ic="hwp"></span><span class="tt"><b>진로검사 → 진단검사</b><small>서식 · 표 · 글꼴 그대로</small></span></a>
       <div class="stat-card">
         <a href="#game"><b>오프닝</b><small>마이클 산성비</small></a>
-        <a href="#why"><b>1부</b><small>중등 우수 사례</small></a>
+        <a href="#why"><b>1부</b><small>중등 사례</small></a>
         <a href="part2.html"><b>2부</b><small>학급운영 실습</small></a>
       </div>
     </div>
@@ -960,7 +966,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
           <div class="b"><i>콤보</i><b id="hCombo">0</b></div>
           <div class="b"><i>남은 시간</i><b id="hTime">60</b></div>
           <div class="gauge"><span id="hGauge"></span><em>칼퇴 게이지</em></div>
-          <button class="btn sm" id="sndBtn" type="button">소리 켬</button>
+          <button class="btn sm" id="sndBtn" type="button">효과음 켬</button><button class="btn sm musBtn" type="button">♪ 음악 켬</button>
         </div>
         <div class="ground"></div>
         <img class="gchar" id="gchar" src="char-hat_black.png" alt="">
@@ -983,7 +989,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
         <div class="rh"><span class="dot" id="rDot"></span><h3 id="rH">최고 기록 랭킹</h3><button class="btn sm" id="boardBtn" type="button">크게 보기</button></div>
         <div class="rs"><span id="rMode">연결 확인 중…</span><span id="rCnt"></span></div><div class="rt" id="rTabs" hidden><button type="button" data-v="round">이번 판</button><button type="button" data-v="best">최고 기록</button></div>
         <ol class="rl" id="rList"><span class="empty">아직 기록이 없어요.<br>첫 번째 주인공이 되어 보세요!</span></ol>
-        <div class="rf"><button class="btn sm ye" id="hostBtn2" type="button" hidden>모두 함께 시작 ▶</button><span style="font-size:12.5px;font-weight:700;color:var(--sub)">방 코드 <b id="sessLb"></b></span></div>
+        <div class="rf"><button class="btn sm ye" id="hostBtn2" type="button" hidden>모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button">♪ 음악 켬</button><button class="btn sm" id="hostKey" type="button">진행자</button><span class="hf" id="hostForm" hidden><input id="hostPw" type="password" inputmode="numeric" maxlength="12" placeholder="진행자 비밀번호" autocomplete="off" aria-label="진행자 비밀번호"><button class="btn sm ye" id="hostOk" type="button">확인</button></span><span style="font-size:12.5px;font-weight:700;color:var(--sub);flex-basis:100%;text-align:center">방 코드 <b id="sessLb"></b></span></div>
       </aside>
     </div>
   </div>
@@ -1299,7 +1305,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
     <div class="f-txt">
       <span class="f-badge">MYCL TRAINING</span>
       <h3>찐 마이클 활용법</h3>
-      <p>오프닝 · 1부 중등 우수 사례 · 2부 학급 운영 실습</p>
+      <p>오프닝 · 1부 중등 사례 · 2부 학급 운영 실습</p>
       <div class="f-who"><img src="char-logo_light.png" alt=""><div><b>월촌중학교 김재현</b><small>마이클(mycl.io) 연수 자료</small></div></div>
       <div class="f-btns"><a class="f-btn y" href="part2.html">2부 실습 시작 →</a><a class="f-btn" href="https://mycl.io/tool/list" target="_blank" rel="noopener">마이클 열기 ↗</a></div>
     </div>
@@ -1310,7 +1316,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 </footer>
 <button id="toTop" type="button" aria-label="맨 위로"><img src="char-logo_icon.png" alt=""></button>
 
-<div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
+<div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" style="color:var(--ink);position:absolute;right:120px;top:18px">♪ 음악 켬</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
 <div id="vm"><div class="vb"><span id="vmT"></span><a class="btn sm" id="vmNew" target="_blank" rel="noopener" style="color:var(--ink)">새 탭에서 열기 ↗</a><button class="btn sm" id="vmX" type="button" style="color:var(--ink)">닫기 ✕</button></div><div class="fr"><iframe id="vmF" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>
 <canvas id="fx"></canvas><div id="toast"></div>
 
@@ -1514,7 +1520,8 @@ $('#vmX').onclick=closeVid;$('#vm').addEventListener('click',e=>{if(e.target.id=
 const SESS=(()=>{const p=new URLSearchParams(location.search).get('s');const d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');return (p||('d'+d)).replace(/[^0-9A-Za-z가-힣_-]/g,'').slice(0,24)||'main'})();
 $('#sessLb').textContent=SESS;
 const API='/api/p1'; let ONLINE=false, ME=null, lastTop=[];
-const HOST=new URLSearchParams(location.search).has('host');
+let HOSTK='';try{HOSTK=sessionStorage.getItem('p1hk')||''}catch(e){}
+let HOSTMODE=!!HOSTK;
 const TG={joined:false,round:{no:0,start_at:0,dur:60},live:[],off:0,rtt:1e9,iv:2500,seen:-1,view:'best',viewNo:0,hostNo:0,finNo:0,lastPing:0,joinAt:0,visAt:Date.now(),myFinal:null,late:12000};
 const LK='p1r_'+SESS;
 const localTop=()=>{try{const a=JSON.parse(localStorage.getItem(LK)||'[]');const m={};a.forEach(r=>{if(!m[r.name]||m[r.name].score<r.score)m[r.name]=r});return Object.values(m).sort((a,b)=>b.score-a.score).slice(0,30)}catch(e){return[]}};
@@ -1547,7 +1554,7 @@ async function like(k){
   try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op:'like',s:SESS,k})});const j=await r.json();if(j.ok){LIKES[k]=j.n;const n=$('#likeN');if(n&&CASES[CI].id===k)n.textContent=j.n}}catch(e){}
 }
 $('#boardBtn').onclick=()=>{$('#board').classList.add('on');loadRank()};$('#boardX').onclick=()=>$('#board').classList.remove('on');
-let softN=0;setInterval(()=>{if(document.hidden)return;const b=$('#board').classList.contains('on');if(!(b||gameVis()))return;if(G.run&&G.tg)return;if((TG.joined||HOST)&&(++softN%4))return;loadRank()},5000);
+let softN=0;setInterval(()=>{if(document.hidden)return;const b=$('#board').classList.contains('on');if(!(b||gameVis()))return;if(G.run&&G.tg)return;if((TG.joined||HOSTMODE)&&(++softN%4))return;loadRank()},5000);
 
 /* ---------- 산성비 게임 ---------- */
 const W1=['마이클','한글','공문','행발','창체','세특','급식','퇴근','칼퇴','상장','삽입','편집','도구','기안','양식','표','연수','담임','수업','삽화','동아리','협의록','계획서','보고서','템플릿','드래그','재생성','수련회','학급','상담'];
@@ -1611,15 +1618,15 @@ function start(tg){
   const n=$('#nick').value.replace(/[<>&"'`\\]/g,'').trim().slice(0,12);if(!n){$('#nick').focus();toast('닉네임을 적어 주세요');return}
   ME=n;localStorage.setItem('p1nick',n);$('#ovLobby').hidden=true;$('#ovEnd').hidden=true;
   G.words.forEach(w=>w.el.remove());Object.assign(G,{words:[],score:0,combo:0,max:0,hit:0,miss:0,gauge:100});hud();$('#hTime').textContent=G.dur;
-  G.tg=tg&&tg.no||0;TG.myFinal=null;
+  G.tg=tg&&tg.no||0;TG.myFinal=null;try{musCtx();MUS.cd=1;musAuto()}catch(e){}
   const cd=document.createElement('div');cd.className='count';stage.appendChild(cd);
-  const go=()=>{cd.remove();typer.disabled=false;clearInput(true);typer.focus();G.run=true;G.t0=G.last=performance.now();if(tg)G.t0-=Math.min(G.dur*1000-5000,Math.max(0,Date.now()-tg.at));G.spawnAt=G.last+200;say('start');G.raf=requestAnimationFrame(loop);if(tg)tgLoop(true)};
+  const go=()=>{MUS.cd=0;cd.remove();typer.disabled=false;clearInput(true);typer.focus();G.run=true;G.t0=G.last=performance.now();if(tg)G.t0-=Math.min(G.dur*1000-5000,Math.max(0,Date.now()-tg.at));G.spawnAt=G.last+200;say('start');G.raf=requestAnimationFrame(loop);if(tg)tgLoop(true)};
   if(tg){let ls=-1;const tick=()=>{const ms=tg.at-Date.now();if(ms<=0){go();return}const c=Math.ceil(ms/1000);if(c!==ls){ls=c;cd.innerHTML=`<span>${c}</span><small>모두 함께 출발!</small>`;beep(c<=3?440:330,.08)}setTimeout(tick,50)};tick()}
   else{let c=3;const tick=()=>{if(c===0){go();return}cd.innerHTML=`<span>${c}</span>`;beep(440,.08);c--;setTimeout(tick,700)};tick()}
   stage.scrollIntoView({block:'center',behavior:'smooth'});
 }
 async function end(why){
-  G.run=false;if(G.tg){TG.myFinal=G.score;tgCall({op:'live',name:ME,no:G.tg,score:G.score,done:1})}cancelAnimationFrame(G.raf);typer.disabled=true;typer.blur();clearInput(true);try{window.rainStat&&rainStat()}catch(e){}G.words.forEach(w=>w.el.remove());G.words=[];
+  G.run=false;try{setTimeout(musAuto,0)}catch(e){}if(G.tg){TG.myFinal=G.score;tgCall({op:'live',name:ME,no:G.tg,score:G.score,done:1})}cancelAnimationFrame(G.raf);typer.disabled=true;typer.blur();clearInput(true);try{window.rainStat&&rainStat()}catch(e){}G.words.forEach(w=>w.el.remove());G.words=[];
   $('#rScore').textContent=G.score.toLocaleString();$('#rWords').textContent=G.hit;$('#rCombo').textContent=G.max;
   $('#endT').innerHTML=why==='time'?'<em>칼퇴 성공!</em> 60초를 버텼어요':'게이지가 바닥났어요… <em>야근!</em>';
   $('#endMsg').textContent='랭킹에 올리는 중…';$('#ovEnd').hidden=false;beep(660,.1);setTimeout(()=>beep(880,.2),120);
@@ -1628,7 +1635,7 @@ async function end(why){
 }
 $('#startBtn').onclick=()=>start();$('#againBtn').onclick=()=>{$('#ovEnd').hidden=true;if(TG.joined){$('#ovLobby').hidden=false;tgPaint()}else start()};
 $('#nick').value=localStorage.getItem('p1nick')||'';$('#nick').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)tgJoin()});
-$('#sndBtn').onclick=e=>{G.snd=!G.snd;e.currentTarget.textContent=G.snd?'소리 켬':'소리 끔'};
+$('#sndBtn').onclick=e=>{G.snd=!G.snd;e.currentTarget.textContent=G.snd?'효과음 켬':'효과음 끔'};
 stage.addEventListener('click',()=>{if(G.run)typer.focus()});
 
 /* ---------- 함께 하기 (모두 같은 순간에 출발 · 점수 실시간) ---------- */
@@ -1649,7 +1656,7 @@ function tgSync(){
     if(TG.viewNo!==r.no){TG.viewNo=r.no;TG.view='round'}
     if(sNow()>r.start_at+TG.late)TG.seen=r.no;
     else if(TG.joined&&!G.run){TG.seen=r.no;$('#ovLobby').hidden=true;start({no:r.no,at:r.start_at-TG.off})}
-    else if(!TG.joined&&HOST&&TG.hostNo!==r.no){TG.hostNo=r.no;$('#board').classList.add('on')}
+    else if(!TG.joined&&HOSTMODE&&TG.hostNo!==r.no){TG.hostNo=r.no;$('#board').classList.add('on')}
   }
   tgPaint();
 }
@@ -1675,14 +1682,14 @@ function tgPaint(){
   const r=TG.round,ph=tgPhase(),on=TG.live.filter(x=>x.on),n=on.length;
   const left=Math.max(0,Math.ceil((r.start_at+r.dur*1000-sNow())/1000)),cnt=Math.max(0,Math.ceil((r.start_at-sNow())/1000));
   // 대기실
-  $('#tgWait').hidden=!(TG.joined||HOST||ph==='count'||ph==='run');
+  $('#tgWait').hidden=!(TG.joined||HOSTMODE||ph==='count'||ph==='run');
   $('#nmRow').hidden=TG.joined;$('#leaveBtn').hidden=!TG.joined;
   $('#tgMsg').textContent=ph==='count'?(TG.joined?`${cnt}초 뒤 모두 함께 출발합니다!`:`${cnt}초 뒤 함께 하기가 시작돼요. 닉네임을 적고 입장하세요!`)
     :ph==='run'?`지금 ${r.no}번째 판이 진행 중이에요 · 남은 ${left}초`+(TG.joined?'':' · 입장하면 다음 판부터 함께해요')
-    :TG.joined?`${ME} 님 입장 완료 · 진행자가 시작하면 모두 함께 출발합니다`:(HOST?'진행자 화면 · 입장한 분들이 여기에 보입니다':'');
+    :TG.joined?`${ME} 님 입장 완료 · 진행자가 시작하면 모두 함께 출발합니다`:(HOSTMODE?'진행자 화면 · 입장한 분들이 여기에 보입니다':'');
   setH($('#tgNames'),n?on.slice(0,24).map(x=>`<span class="${ME&&x.name===ME?'me':''}">${esc(x.name)}</span>`).join('')+(n>24?`<span class="more">외 ${n-24}명</span>`:''):'');
   const lb=ph==='count'?`${cnt}초 뒤 출발`:ph==='run'?`진행 중 · ${left}초`:(r.no?'한 판 더, 모두 함께 ▶':'모두 함께 시작 ▶')+(n?` (${n}명)`:'');
-  ['#hostBtn','#hostBtn2','#hostBtn3'].forEach(s=>{const b=$(s);b.hidden=!HOST;b.disabled=ph==='count'||ph==='run';b.textContent=lb});
+  ['#hostBtn','#hostBtn2','#hostBtn3'].forEach(s=>{const b=$(s);b.hidden=!HOSTMODE;b.disabled=ph==='count'||ph==='run';b.textContent=lb});
   // 랭킹 보기 전환
   $('#rTabs').hidden=!r.no;$$('#rTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===TG.view));
   $('#rH').textContent=TG.view==='round'&&r.no?'함께 하기 랭킹':'최고 기록 랭킹';
@@ -1708,8 +1715,9 @@ async function tgCall(body){
 }
 async function tgStart(){
   const ph=tgPhase();if(ph==='count'||ph==='run'){toast('지금 판이 끝나면 시작할 수 있어요');return}
-  const j=await tgCall({op:'start'});
-  toast(!j?'서버에 연결하지 못했어요':j.ok?'모두 함께 시작합니다!':j.err==='running'?'지금 판이 끝나면 시작할 수 있어요':'시작하지 못했어요');
+  const j=await tgCall({op:'start',k:HOSTK});
+  toast(!j?'서버에 연결하지 못했어요':j.ok?'모두 함께 시작합니다!':j.err==='running'?'지금 판이 끝나면 시작할 수 있어요':j.err==='auth'?'진행자 비밀번호를 다시 입력해 주세요':'시작하지 못했어요');
+  if(j&&j.err==='auth'){hostOff();return}
   tgLoop(true);
 }
 async function tgTick(){
@@ -1717,7 +1725,7 @@ async function tgTick(){
   if(vis)TG.visAt=Date.now();
   if(!playing){
     if(document.hidden)return;
-    if(!(TG.joined||HOST&&vis))return;
+    if(!(TG.joined||HOSTMODE&&vis))return;
     if(TG.joined&&Date.now()-TG.visAt>90000)return;                       // 산성비 화면을 떠나 있으면 쉰다
     const ph=tgPhase();
     if(TG.joined&&ph!=='count'&&ph!=='run'&&Date.now()-Math.max(TG.joinAt,TG.round.start_at+TG.round.dur*1000-TG.off)>30*60000){tgLeave();toast('오래 기다려서 함께 하기에서 잠시 나왔어요. 다시 입장하면 됩니다.');return}
@@ -1732,8 +1740,80 @@ function tgLoop(now){clearTimeout(tgT);tgT=setTimeout(async()=>{try{await tgTick
 $('#joinBtn').onclick=tgJoin;$('#leaveBtn').onclick=tgLeave;$('#hostBtn').onclick=tgStart;$('#hostBtn2').onclick=tgStart;$('#hostBtn3').onclick=tgStart;
 $$('#rTabs button').forEach(b=>b.onclick=()=>{TG.view=b.dataset.v;tgPaint()});
 try{if(sessionStorage.getItem('p1tg')&&$('#nick').value.trim()){ME=$('#nick').value.trim().slice(0,12);TG.joined=true;TG.joinAt=Date.now()}}catch(e){}
-setInterval(()=>{if(!document.hidden&&(gameVis()||$('#board').classList.contains('on'))&&(TG.round.no||TG.joined||HOST))tgPaint()},1000);
-tgPaint();tgLoop();
+
+/* 진행자: 비밀번호로 들어온다 (비밀번호 확인은 서버가 한다) */
+function hostUI(){$('#hostKey').textContent=HOSTMODE?'진행자 ✓ 끄기':'진행자';if(HOSTMODE)$('#hostForm').hidden=true}
+function hostOff(){HOSTMODE=false;HOSTK='';try{sessionStorage.removeItem('p1hk')}catch(e){}hostUI();tgPaint();musAuto()}
+async function hostTry(){
+  const v=$('#hostPw').value.trim();if(!v){$('#hostPw').focus();return}
+  musCtx();const j=await tgCall({op:'host',k:v});
+  if(j&&j.ok){HOSTMODE=true;HOSTK=v;try{sessionStorage.setItem('p1hk',v)}catch(e){}$('#hostPw').value='';hostUI();tgPaint();tgLoop(true);musAuto();toast('진행자 화면입니다')}
+  else{toast(j?'비밀번호가 맞지 않아요':'서버에 연결하지 못했어요');$('#hostPw').select()}
+}
+$('#hostKey').onclick=()=>{if(HOSTMODE){hostOff();return}const f=$('#hostForm');f.hidden=!f.hidden;if(!f.hidden)$('#hostPw').focus()};
+$('#hostOk').onclick=hostTry;
+$('#hostPw').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing)hostTry()});
+
+/* ---------- 배경 음악 (직접 지은 가락을 브라우저에서 합성) ---------- */
+const MUS={mode:null,step:0,next:0,g:null,nz:null,iv:0,pref:null};
+try{MUS.pref=localStorage.getItem('p1mus')}catch(e){}
+const musWant=()=>MUS.pref!=null?MUS.pref==='1':(HOSTMODE||!TG.joined);   // 함께 하기 참가자는 기본 꺼짐(진행자 화면에서만 울리게)
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function musCtx(){
+  try{G.ac=G.ac||new (window.AudioContext||window.webkitAudioContext)();if(G.ac.state==='suspended')G.ac.resume();
+    if(!MUS.g){const ac=G.ac;MUS.g=ac.createGain();MUS.g.gain.value=0;const c=ac.createDynamicsCompressor();MUS.g.connect(c);c.connect(ac.destination);
+      const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.nz=b}
+    return G.ac}catch(e){return null}
+}
+function mTone(t,m,d,type,v,cut){const ac=G.ac,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=mf(m);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);if(cut){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);f.connect(g)}else o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+d+.03)}
+function mKick(t,v){const ac=G.ac,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.2)}
+function mNz(t,d,v,type,fq){const ac=G.ac,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=MUS.nz;f.type=type;f.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MUS.g);s.start(t);s.stop(t+d+.03)}
+const SONG={
+  lobby:{bpm:104,vol:.8,ch:[[53,57,60],[50,53,57],[46,50,53],[48,52,55]],
+    step(t,s,bar,sd){const c=this.ch[bar%4],r=c[0]-12;
+      if(s===0||s===8)mKick(t,.5);if(s===4||s===12)mNz(t,.09,.15,'bandpass',1800);if(s%2===0)mNz(t,.03,.05,'highpass',7000);
+      if(s===0||s===6||s===10)mTone(t,r,sd*2.6,'triangle',.3);if(s===14)mTone(t,r+7,sd*1.5,'triangle',.22);
+      const ar=[c[0],c[1],c[2],c[1]];if(s%4===2)mTone(t,ar[(s>>2)%4]+24,.24,'square',.065,2400);
+      if(s===3||s===11)c.forEach(m=>mTone(t,m+12,.17,'sawtooth',.034,1600));
+      if(bar%4===3&&s>=12)mTone(t,c[2]+24+(s-12),.1,'square',.05,2600)}},
+  game:{bpm:132,vol:.9,ch:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+    mel:[[76,0,81,0,79,76,0,74,76,0,0,72,74,0,76,0],[77,0,81,0,79,77,0,72,74,0,0,77,76,0,74,0],[76,0,79,0,84,0,79,76,74,0,76,0,79,0,0,0],[74,0,79,0,83,0,79,74,71,0,74,0,79,0,81,83]],
+    step(t,s,bar,sd,hot){const c=this.ch[bar%4],r=c[0]-12;
+      if(s%4===0)mKick(t,.55);if(s===4||s===12)mNz(t,.1,.2,'bandpass',1900);if(s%2===0||hot)mNz(t,.025,s%4===2?.08:.045,'highpass',7500);
+      if(s%2===0)mTone(t,s%4===2?r+12:r,sd*1.6,'sawtooth',.16,700);
+      const m=this.mel[bar%4][s];if(m&&(bar>=4||bar%4>=2||s%4===0))mTone(t,m,sd*1.8,'square',.075,3200);
+      if(s===0)c.forEach(x=>mTone(t,x+12,sd*6,'triangle',.05))}}
+};
+function musTick(){
+  if(!MUS.mode||!G.ac)return;const ac=G.ac,S=SONG[MUS.mode];
+  const hot=MUS.mode==='game'&&(G.run?(G.dur-(performance.now()-G.t0)/1000)<15:(tgPhase()==='run'&&TG.round.start_at+TG.round.dur*1000-sNow()<15000));
+  const sd=60/(S.bpm*(hot?1.12:1))/4;
+  if(MUS.next<ac.currentTime)MUS.next=ac.currentTime+.05;
+  while(MUS.next<ac.currentTime+.3){S.step(MUS.next,MUS.step%16,Math.floor(MUS.step/16),sd,hot);MUS.next+=sd;MUS.step++}
+}
+function musSet(mode){
+  if(mode&&!musWant())mode=null;
+  if(mode===MUS.mode)return;
+  if(mode&&!musCtx())return;
+  MUS.mode=mode;const ac=G.ac;
+  if(ac&&MUS.g){MUS.g.gain.cancelScheduledValues(ac.currentTime);MUS.g.gain.setTargetAtTime(mode?SONG[mode].vol:0,ac.currentTime,.12)}
+  clearInterval(MUS.iv);
+  if(mode){MUS.step=0;MUS.next=ac.currentTime+.1;MUS.iv=setInterval(musTick,70);musTick()}
+}
+function musAuto(){
+  let m=null;
+  if(!document.hidden&&(gameVis()||$('#board').classList.contains('on'))){
+    const ph=tgPhase();
+    if(G.run||MUS.cd)m='game';else if(HOSTMODE)m=(ph==='count'||ph==='run')?'game':'lobby';
+  }
+  musSet(m);
+  const lb='♪ 음악 '+(musWant()?'켬':'끔');$$('.musBtn').forEach(b=>{b.textContent=lb;b.classList.toggle('off',!musWant())});
+}
+$$('.musBtn').forEach(b=>b.onclick=()=>{MUS.pref=musWant()?'0':'1';try{localStorage.setItem('p1mus',MUS.pref)}catch(e){}if(MUS.pref==='1')musCtx();musAuto()});
+document.addEventListener('visibilitychange',musAuto);
+
+setInterval(()=>{musAuto();if(!document.hidden&&(gameVis()||$('#board').classList.contains('on'))&&(TG.round.no||TG.joined||HOSTMODE))tgPaint()},1000);
+hostUI();tgPaint();tgLoop();musAuto();
 
 /* ---------- 마무리 영역 ---------- */
 const CATS=[['새 학기 첫 만남','생활 안내서, 자기소개, 빙고','#FFD9BD'],['학급 운영 · 규칙','운영 계획서, 1인 1역, 청소','#FFE9A3'],['소통 · 게시','주간 · 월간 알림판, 학급 신문','#C9E8FA'],['상담 · 마음 돌봄','상담 질문지, 성찰지, 설문','#C4EBD9'],['동기 · 이벤트','쿠폰, 복권, 상장, 방탈출','#FAD0DD'],['학년 마무리','칭찬 릴레이, 롤링 페이퍼','#E3D9FA']];
