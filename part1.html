@@ -577,7 +577,7 @@ async function sendScore(o){
   try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s:SESS,...o})});const j=await r.json();if(!j.ok)throw 0;ONLINE=true;rank=j.rank}
   catch(e){ONLINE=false;try{const a=JSON.parse(localStorage.getItem(LK)||'[]');a.push(o);localStorage.setItem(LK,JSON.stringify(a.slice(-200)))}catch(_){}
     rank=localTop().findIndex(r=>r.name===o.name)+1||null}
-  await loadRank();return rank;
+  await loadRank();const mi=lastTop.findIndex(r=>r.name===o.name);return mi>=0?mi+1:rank;
 }
 async function like(k){
   if(myLikes.has(k)){toast('이미 눌렀어요');return}
