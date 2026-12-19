@@ -745,6 +745,37 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 .pfs:has(.pf:nth-child(4)) span.lg{max-height:clamp(64px,11.5vh,150px)}
 .pfs:has(.pf:nth-child(3)) span.lg{max-height:clamp(76px,14vh,180px)}
 .pfs:has(.pf:nth-child(4)) span.lg{max-height:clamp(64px,11.5vh,150px)}
+/* ===== 첫 화면 투표 ===== */
+.hero .hfoot{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
+.hero .vote{position:relative;flex:0 1 auto;min-width:0;padding:9px 12px 10px;border-radius:16px;background:rgba(10,62,56,.92);border:1.5px solid rgba(255,255,255,.2)}
+.vote .vh{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;white-space:nowrap}
+.vote .vh b{font-size:14.5px;font-weight:800;color:#fff}
+.vote .vh span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62)}
+.vote #vReset{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:rgba(255,255,255,.45);background:none;border:0;padding:0 2px;cursor:pointer}
+.vote #vReset:hover{color:#FFD54F}
+.vote .vo{display:flex;gap:7px}
+.vote .vo button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;line-height:1;color:#fff;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.38);border-radius:999px;padding:8px 12px 8px 14px;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s,transform .12s}
+.vote .vo button:hover{border-color:#FFD54F;transform:translateY(-1px)}
+.vote .vo button i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(46,242,192,.24);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.vote .vo button span,.vote .vo button b{position:relative}
+.vote .vo button b{min-width:1.3em;text-align:center;font-weight:800;font-size:13px;padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.16)}
+.vote .vo button.on{background:#FFD54F;border-color:#1E1E1E;color:#1E1E1E;box-shadow:2px 2px 0 #1E1E1E}
+.vote .vo button.on i{background:rgba(255,255,255,.45)}
+.vote .vo button.on b{background:#1E1E1E;color:#FFD54F}
+.vote .vo button.vbump b{animation:vpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes vpop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.vote .vp{position:absolute;left:0;right:0;bottom:calc(100% + 8px);display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;background:#0B3F39;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+.vote .vp[hidden]{display:none}
+.vote .vp span{flex:1;font-size:13px;font-weight:700;color:#fff}.vote .vp span[hidden]{display:none}
+.vote .vp input{flex:1;min-width:0;font:inherit;font-size:13px;color:#fff;background:rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.35);border-radius:9px;padding:6px 9px;outline:none}
+.vote .vp input[hidden]{display:none}
+.vote .vp input:focus{border-color:#FFD54F}
+.vote .vp button{font:inherit;font-size:12.5px;font-weight:800;border-radius:9px;padding:6px 10px;cursor:pointer;border:1.5px solid #1E1E1E;background:#FFD54F;color:#1E1E1E;white-space:nowrap}
+.vote .vp #vPwNo{background:transparent;color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
+.vote .vp.bad{animation:vshake .35s}
+@keyframes vshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.vote.off .vh span::after{content:' · 연결 안 됨'}
+@media (max-width:1100px){.vote .vo{flex-wrap:wrap}}
 /* ===== 도입 PT : 어두운 무대 위의 큰 글자 ===== */
 .pt{background:#06080C;color:#fff;--mint:#2EF2C0;overflow:hidden}
 .pt>.wrap{justify-content:center;gap:clamp(8px,1.6vh,18px)}
@@ -1046,7 +1077,18 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
       <p class="lead-rot">오늘은 <span class="drum" id="drum" aria-live="polite"><span class="dw"><span class="dl"></span></span></span> 5분 만에 끝내 볼까요?</p>
       <p class="hlead">한글 문서 그대로, 우리 학교 양식 그대로. 중학교 현장에서 <b>실제로 써 본 마이클 사례</b>를 흐름으로 따라가 봅니다. 산성비로 몸을 풀고, 1부 사례를 본 뒤, 2부에서 직접 실습해요.</p>
       <div class="cta"><a class="btn-main" href="#game">산성비로 몸 풀기 <span>→</span></a><a class="btn-sub" href="#cases">사례 바로 보기</a></div>
-      <div class="who"><img src="char-logo_light.png" alt=""><div><b>월촌중학교 김재현</b><small>1부 사례 나눔 · 2부 학급운영 실습</small></div></div>
+      <div class="hfoot">
+        <div class="who"><img src="char-logo_light.png" alt=""><div><b>월촌중학교 김재현</b><small>1부 사례 나눔 · 2부 학급운영 실습</small></div></div>
+        <div class="vote" id="vote">
+          <div class="vh"><b>마이클, 써 보셨나요?</b><span id="vTot">눌러서 알려 주세요</span><button type="button" id="vReset" title="투표 초기화 (진행자)">↺ 초기화</button></div>
+          <div class="vo">
+            <button type="button" data-v="a" aria-pressed="false"><i></i><span>자주 써요</span><b>0</b></button>
+            <button type="button" data-v="b" aria-pressed="false"><i></i><span>써 봤어요</span><b>0</b></button>
+            <button type="button" data-v="c" aria-pressed="false"><i></i><span>오늘 처음이에요</span><b>0</b></button>
+          </div>
+          <div class="vp" id="vPw" hidden><span id="vPwQ" hidden>투표를 초기화할까요?</span><input type="password" id="vPwIn" placeholder="진행자 비밀번호" autocomplete="off" inputmode="numeric" maxlength="24" aria-label="진행자 비밀번호"><button type="button" id="vPwOk">초기화</button><button type="button" id="vPwNo">취소</button></div>
+        </div>
+      </div>
     </div>
     <div class="hero-art">
       <img class="c2" src="char-purple_point.png" alt="">
@@ -2147,6 +2189,35 @@ function ctlLocal(a,sp){const up=a+sp>CTL.amt+CTL.spd,ch=a!==CTL.amt||sp!==CTL.s
 $('#hpReset').onclick=()=>{$('#hpAmt').value=100;$('#hpSpd').value=100;ctlLocal(100,100)};
 $('#hpFold').onclick=e=>{const f=$('#hostPad').classList.toggle('fold');CTL.foldUser=f;e.currentTarget.textContent=f?'펼치기':'접기'};
 $('#hostPad').addEventListener('keydown',e=>e.stopPropagation());
+
+/* ---------- 첫 화면 투표: 마이클을 써 봤는지 (방마다 따로, 진행자만 초기화) ---------- */
+{const box=$('#vote');if(box){const KEY='p1poll_'+SESS;let P={a:0,b:0,c:0,ep:0},mine=null,busy=false,t0=Date.now(),seen=true,tk=0,first=true;
+ try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ const save=()=>{try{mine?localStorage.setItem(KEY,JSON.stringify(mine)):localStorage.removeItem(KEY)}catch(e){}};
+ const paint=()=>{if(mine&&mine.ep!==P.ep){mine=null;save()}const tot=P.a+P.b+P.c;$('#vTot').textContent=tot?tot+'명 참여':'눌러서 알려 주세요';
+  box.querySelectorAll('.vo button').forEach(b=>{const k=b.dataset.v,n=P[k]||0,nb=b.querySelector('b'),on=!!mine&&mine.v===k;
+   if(nb.textContent!==String(n)){nb.textContent=n;if(!first){b.classList.remove('vbump');void b.offsetWidth;b.classList.add('vbump')}}
+   b.querySelector('i').style.width=(tot?n/tot*100:0)+'%';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});first=false};
+ const take=j=>{if(j&&j.poll){P=j.poll;box.classList.remove('off');paint();return true}return false};
+ const get=async()=>{try{const r=await fetch(API+'?p=1&s='+encodeURIComponent(SESS),{cache:'no-store'});if(!take(await r.json()))throw 0}catch(e){box.classList.add('off')}};
+ const post=async o=>{try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({s:SESS,...o})});return await r.json()}catch(e){return null}};
+ box.querySelectorAll('.vo button').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.v;if(busy||(mine&&mine.v===v&&mine.ep===P.ep))return;busy=true;
+  const prev=mine&&mine.ep===P.ep?mine.v:null,ep=P.ep,old=mine,keep={...P};
+  P={...P,[v]:P[v]+1};if(prev)P[prev]=Math.max(0,P[prev]-1);mine={v,ep};paint();
+  const j=await post({op:'poll',v,prev,ep});
+  if(j&&j.ok&&j.poll){mine={v,ep:j.poll.ep};save();take(j)}else{mine=old;P=keep;paint();toast('투표를 저장하지 못했어요')}
+  busy=false}));
+ const pw=$('#vPw'),inp=$('#vPwIn');
+ const close=()=>{pw.hidden=true;inp.value=''};
+ $('#vReset').onclick=()=>{if(!pw.hidden){close();return}pw.hidden=false;inp.hidden=!!HOSTK;$('#vPwQ').hidden=!HOSTK;if(!HOSTK)inp.focus()};
+ $('#vPwNo').onclick=close;
+ const reset=async()=>{const k=HOSTK||inp.value.trim();if(!k){inp.focus();return}const j=await post({op:'pollreset',k});
+  if(j&&j.ok){close();mine=null;save();take(j);toast('투표를 초기화했어요')}else{pw.classList.remove('bad');void pw.offsetWidth;pw.classList.add('bad');inp.value='';toast(j&&j.err==='auth'?'비밀번호가 맞지 않아요':'초기화하지 못했어요')}};
+ $('#vPwOk').onclick=reset;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();reset()}else if(e.key==='Escape'){close()}});
+ /* 첫 화면이 보이는 동안만 다시 묻는다: 처음 5분은 4초마다, 그 뒤로는 16초마다 */
+ new IntersectionObserver(es=>{const s=es[0].isIntersecting;if(s&&!seen){t0=Date.now();get()}seen=s},{threshold:.3}).observe($('#top'));
+ setInterval(()=>{if(!seen||document.hidden||busy)return;tk++;if(Date.now()-t0>300000&&tk%4)return;get()},4000);
+ paint();get()}}
 
 /* ---------- 마무리 영역 ---------- */
 const CATS=[['새 학기 첫 만남','생활 안내서, 자기소개, 빙고','#FFD9BD'],['학급 운영 · 규칙','운영 계획서, 1인 1역, 청소','#FFE9A3'],['소통 · 게시','주간 · 월간 알림판, 학급 신문','#C9E8FA'],['상담 · 마음 돌봄','상담 질문지, 성찰지, 설문','#C4EBD9'],['동기 · 이벤트','쿠폰, 복권, 상장, 방탈출','#FAD0DD'],['학년 마무리','칭찬 릴레이, 롤링 페이퍼','#E3D9FA']];
