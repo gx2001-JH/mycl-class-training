@@ -10,6 +10,7 @@ async function init(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS likes(sess TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sess, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS rounds(sess TEXT PRIMARY KEY, no INTEGER NOT NULL DEFAULT 0, start_at INTEGER NOT NULL DEFAULT 0, dur INTEGER NOT NULL DEFAULT 60)"),
     db.prepare("CREATE TABLE IF NOT EXISTS ctl(sess TEXT PRIMARY KEY, amt INTEGER NOT NULL DEFAULT 100, spd INTEGER NOT NULL DEFAULT 100, ev TEXT NOT NULL DEFAULT '', evn INTEGER NOT NULL DEFAULT 0, evat INTEGER NOT NULL DEFAULT 0)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS poll(sess TEXT NOT NULL, opt TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sess, opt))"),
     db.prepare("CREATE TABLE IF NOT EXISTS live(sess TEXT NOT NULL, name TEXT NOT NULL, no INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL, PRIMARY KEY(sess, name))")
   ]);
   ready = true;
@@ -34,6 +35,18 @@ async function together(db, sess, fresh) {
   TC.set(sess, { t: now, v });
   return { ...v, now };
 }
+// 첫 화면 투표(마이클을 써 봤는지): 방별로 항목 a·b·c 의 수와 초기화 횟수(ep). 같은 방의 답은 2초 재사용
+const POPT = ['a', 'b', 'c'], PC = new Map();
+async function poll(db, sess, fresh) {
+  const now = Date.now(), c = PC.get(sess);
+  if (!fresh && c && now - c.t < 2000) return c.v;
+  const rs = await db.prepare("SELECT opt, n FROM poll WHERE sess=?1").bind(sess).all();
+  const v = { a: 0, b: 0, c: 0, ep: 0 };
+  for (const r of rs.results) { if (r.opt === '_ep') v.ep = r.n; else if (POPT.includes(r.opt)) v[r.opt] = Math.max(0, r.n); }
+  if (PC.size > 200) PC.clear();
+  PC.set(sess, { t: now, v });
+  return v;
+}
 // 진행자 비밀번호: Pages 환경 변수 HOST_PW 가 있으면 그 값, 없으면 기본값
 const EVS = ['rainx', 'wind', 'slow', 'gold', 'fog', 'flip', 'boss', 'coffee', 'sweep'];
 const hostOk = (b, env) => String(b.k == null ? '' : b.k) === String(env.HOST_PW || '1234');
@@ -43,6 +56,7 @@ export async function onRequestGet({ request, env }) {
     await init(env.DB);
     const q = new URL(request.url).searchParams;
     const sess = clean(q.get('s'), 24) || 'main';
+    if (q.get('p')) return J({ ok: true, sess, poll: await poll(env.DB, sess) });
     if (q.get('l')) return J({ ok: true, sess, ...(await together(env.DB, sess)) });
     const fc = FC.get(sess);
     if (fc && Date.now() - fc.t < 3000) return J({ ...fc.v, ...(await together(env.DB, sess)) });
@@ -72,6 +86,25 @@ export async function onRequestPost({ request, env }) {
       return J({ ok: true, n: r?.n || 1 });
     }
     if (b.op === 'host') return J({ ok: hostOk(b, env) });
+    if (b.op === 'poll') {   // 한 표: 새 항목 +1, 바꾸는 경우 예전 항목 -1 (초기화된 뒤의 예전 표는 세지 않는다)
+      const v = POPT.includes(b.v) ? b.v : null;
+      if (!v) return J({ ok: false, err: 'bad-input' }, 400);
+      const cur = await poll(env.DB, sess, true);
+      const prev = POPT.includes(b.prev) && Number(b.ep) === cur.ep && b.prev !== v ? b.prev : null;
+      if (POPT.includes(b.prev) && Number(b.ep) === cur.ep && b.prev === v) return J({ ok: true, poll: cur });
+      const st = [env.DB.prepare("INSERT INTO poll(sess, opt, n) VALUES(?1, ?2, 1) ON CONFLICT(sess, opt) DO UPDATE SET n = n + 1").bind(sess, v)];
+      if (prev) st.push(env.DB.prepare("UPDATE poll SET n = MAX(0, n - 1) WHERE sess=?1 AND opt=?2").bind(sess, prev));
+      await env.DB.batch(st);
+      return J({ ok: true, poll: await poll(env.DB, sess, true) });
+    }
+    if (b.op === 'pollreset') {   // 투표 초기화: 진행자만
+      if (!hostOk(b, env)) return J({ ok: false, err: 'auth' }, 403);
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM poll WHERE sess=?1 AND opt <> '_ep'").bind(sess),
+        env.DB.prepare("INSERT INTO poll(sess, opt, n) VALUES(?1, '_ep', 1) ON CONFLICT(sess, opt) DO UPDATE SET n = n + 1").bind(sess)
+      ]);
+      return J({ ok: true, poll: await poll(env.DB, sess, true) });
+    }
     if (b.op === 'ctl') {   // 진행자 조종: 비의 양 · 속도 · 이벤트
       if (!hostOk(b, env)) return J({ ok: false, err: 'auth' }, 403);
       const cur = await together(env.DB, sess, true), c = cur.ctl, now = Date.now();
