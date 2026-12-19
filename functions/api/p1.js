@@ -79,7 +79,7 @@ export async function onRequestPost({ request, env }) {
       const amt = b.amt == null ? c.amt : cl(b.amt, 40, 300, 100), spd = b.spd == null ? c.spd : cl(b.spd, 40, 250, 100);
       const ev = EVS.includes(b.ev) ? b.ev : null;
       await env.DB.prepare("INSERT INTO ctl(sess, amt, spd, ev, evn, evat) VALUES(?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(sess) DO UPDATE SET amt = excluded.amt, spd = excluded.spd, ev = excluded.ev, evn = excluded.evn, evat = excluded.evat")
-        .bind(sess, amt, spd, ev || c.ev, ev ? c.evn + 1 : c.evn, ev ? now + Math.round(cur.iv * 1.2) + 2500 : c.evat).run();
+        .bind(sess, amt, spd, ev || c.ev, ev ? c.evn + 1 : c.evn, ev ? now + cur.iv + 1200 : c.evat).run();
       return J({ ok: true, ...(await together(env.DB, sess, true)) });
     }
     if (b.op === 'start') {
