@@ -2125,13 +2125,13 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
   const paged=()=>innerWidth>=1000&&innerHeight>=600;
   const pages=()=>[...$$('main > section, #cats > section'),document.querySelector('footer')].filter(Boolean).sort((a,b)=>a.compareDocumentPosition(b)&2?1:-1);
   /* 도구 카드: 한 줄에 다 놓이게 */
-  /* 한 장에 필요한 축소 비율(1이면 그대로 들어감) */
+  /* 한 장이 화면에 딱 맞는 배율 */
   function need(sec,w){
     const cs=getComputedStyle(sec),mq=sec.querySelector(':scope > .marquee');
     const room=innerHeight-HD-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(mq?mq.offsetHeight:0);
     const top=w.getBoundingClientRect().top;let n=w.scrollHeight;
     [...w.children].forEach(c=>{if(getComputedStyle(c).position==='absolute')return;n=Math.max(n,c.getBoundingClientRect().bottom-top)});
-    return {room,n,z:n>room+1?Math.max(.55,(room-2)/n):1};
+    return {room,n,zH:(room-2)/n};   // zH: 세로로 딱 맞는 배율(1보다 크면 키울 여유가 있음)
   }
   /* 카드가 다섯 장이 넘으면 좌우 여백까지 넓혀 써서 카드 폭을 네 장짜리와 같게 지킨다.
      화면이 낮아 전체를 줄여야 할 때는 줄어드는 만큼 더 넓게 잡아, 줄인 뒤에도 화면 폭을 채운다. */
@@ -2144,18 +2144,21 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
       const want=Math.min(full,Math.floor((innerWidth-96)/z));w.style.maxWidth='none';w.style.width=want+'px';
       const over=w.offsetWidth-want;if(over>0)w.style.width=(want-over)+'px';
       w.style.marginLeft=w.style.marginRight=((sec.clientWidth-w.offsetWidth)/2)+'px';   // 화면보다 넓어도 가운데에 둔다
-      const z2=need(sec,w).z;if(want>=full||Math.abs(z2-z)<.02)break;z=z2;
+      const z2=Math.min(1,Math.max(.55,need(sec,w).zH));if(want>=full||Math.abs(z2-z)<.02)break;z=z2;
     }
   })}
-  /* 넘치는 장은 줄여서 한 화면에 맞춘다 */
+  /* 화면에 맞추기: 넘치면 줄이고, 남으면 키운다(위아래·좌우 여백을 쓴다) */
   function fit(){
     $$('main > section > .wrap, #cats > section > .wrap').forEach(w=>{w.style.transform='';w.style.marginBottom='';w.style.flex='';w.style.height=''});
     cols();
     if(!paged())return;
     $$('main > section, #cats > section').forEach(sec=>{
       const w=sec.querySelector(':scope > .wrap');if(!w)return;
-      const m=need(sec,w);
-      if(m.z<1){w.style.flex='0 0 auto';w.style.height=m.n+'px';w.style.transformOrigin='50% 0';w.style.transform='scale('+m.z+')';w.style.marginBottom=(m.room-m.n)+'px'}
+      const m=need(sec,w),side=sec.closest('#cats')?96:250;            // 옆의 캐릭터·쪽 점 자리는 남긴다
+      let z=Math.min(m.zH,(innerWidth-side)/w.offsetWidth);
+      if(z>1)z=Math.min(2.2,1+(z-1)*.92);else z=Math.max(.55,z);        // 키울 때는 숨 쉴 틈을 조금 남긴다
+      if(Math.abs(z-1)<.02)return;
+      w.style.flex='0 0 auto';w.style.height=m.n+'px';w.style.transformOrigin='50% 0';w.style.transform='scale('+z.toFixed(3)+')';w.style.marginBottom=(m.n*z-m.n)+'px';
     });
   }
   let ft=0;const refit=()=>{clearTimeout(ft);ft=setTimeout(fit,120)};
