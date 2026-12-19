@@ -2117,6 +2117,12 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
   #cats .cards{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
   #dots{display:flex}#pgHint{display:block}
 }
+/* 도구 카드: 마우스를 따라 기울어지는 효과 때문에 '도구 열기'가 잘 눌리지 않던 문제 → 기울임을 끄고 살짝 떠오르기만 한다 */
+#cats .card{transform:none !important;transform-style:flat !important}
+#cats .card:hover{transform:translate(-2px,-3px) !important}
+#cats .card .open:hover{animation:none}
+#cats .card .open{position:relative;z-index:2}
+#cats .card .open:active{filter:brightness(.92)}
 </style>
 <script>
 /* ===== 2부: 한 화면에 한 장, ← → 로 넘기기 ===== */
