@@ -708,6 +708,33 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 
 #hostPad.fold{width:auto}
 #hostPad.fold .hp-h span,#hostPad.fold #hpReset{display:none}
+/* 효과를 더 또렷하게 */
+.evfx .fl{inset:0;opacity:0;animation:evfl .7s ease-out}
+@keyframes evfl{0%{opacity:.75}100%{opacity:0}}
+.evfx .rd{top:-20%;width:3px;border-radius:9px;background:linear-gradient(180deg,transparent,rgba(190,225,255,.95));animation:rd linear infinite}
+@keyframes rd{to{transform:translateY(130vh)}}
+.evfx .rg{left:50%;top:50%;width:40px;height:40px;margin:-20px;border:5px solid rgba(160,215,255,.8);border-radius:50%;animation:rg 2.7s ease-out infinite}
+@keyframes rg{from{transform:scale(.2);opacity:1}to{transform:scale(30);opacity:0}}
+.evfx .fg{left:-30%;width:160%;height:26%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(240,242,250,.95),rgba(240,242,250,0) 70%);filter:blur(10px);animation:fg ease-in-out infinite alternate}
+@keyframes fg{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.evfx.fx-rainx{background:linear-gradient(180deg,rgba(6,12,44,.62),rgba(6,12,44,.2))}
+.evfx.fx-slow{background:radial-gradient(ellipse at center,rgba(120,200,255,.16) 20%,rgba(40,120,255,.55))}
+.evfx.fx-gold{box-shadow:inset 0 0 0 8px #FFD54F,inset 0 0 120px rgba(255,213,79,.75);background:radial-gradient(ellipse at 50% 0,rgba(255,213,79,.3),transparent 70%)}
+.evfx.fx-wind{background:linear-gradient(90deg,rgba(196,235,217,.3),transparent 70%)}
+.evfx.fx-boss{box-shadow:inset 0 0 0 12px #E0507A,inset 0 0 90px rgba(224,80,122,.6)}
+.evfx.fx-flip{box-shadow:inset 0 0 0 8px #FAD0DD,inset 0 0 80px rgba(250,208,221,.5)}
+.evfx .wl{height:4px}
+.stage.ev-slow .wd{box-shadow:0 0 0 4px rgba(143,205,242,1),0 0 18px 6px rgba(143,205,242,.8)}
+.stage.ev-wind .wd{box-shadow:6px 3px 0 rgba(0,0,0,.35)}
+.wd.bonus{box-shadow:0 0 0 4px #fff,0 0 22px 9px rgba(255,213,79,1);animation:bonusw .45s ease-in-out infinite alternate}
+@keyframes bonusw{to{filter:brightness(1.18)}}
+.evban b{font-size:clamp(40px,6.4vw,118px)}
+.evban.on{animation:evin 3.1s cubic-bezier(.2,1.4,.4,1) forwards}
+.evban.mini{animation:evin 1.5s cubic-bezier(.2,1.4,.4,1) forwards;top:34%}
+.evban.mini b{font-size:clamp(26px,3.6vw,62px)}
+.evchip{font-size:clamp(15px,1.3vw,22px);padding:4px 16px;border-width:2.5px}
+.hud .ctlc{font-size:1.05em}
+#hostPad.top{bottom:auto;top:74px;left:auto;right:14px;translate:none;width:min(820px,62vw)}
 /* ===== 도입 PT : 어두운 무대 위의 큰 글자 ===== */
 .pt{background:#06080C;color:#fff;--mint:#2EF2C0;overflow:hidden}
 .pt>.wrap{justify-content:center;gap:clamp(8px,1.6vh,18px)}
@@ -1386,7 +1413,7 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 
 <div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><div class="evban bev" id="bEv"></div><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" hidden style="color:var(--ink);position:absolute;right:120px;top:18px">♪ 음악 켬</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
 <div id="vm"><div class="vb"><span id="vmT"></span><a class="btn sm" id="vmNew" target="_blank" rel="noopener" style="color:var(--ink)">새 탭에서 열기 ↗</a><button class="btn sm" id="vmX" type="button" style="color:var(--ink)">닫기 ✕</button></div><div class="fr"><iframe id="vmF" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>
-<div id="hostPad" hidden><div class="hp-h"><b>진행자 조종판</b><span id="hpState"></span><button class="btn sm" id="hpReset" type="button">기본값</button><button class="btn sm" id="hpFold" type="button">접기</button></div><div class="hp-b"><label>비의 양 <b id="hpAmtV">100%</b><input type="range" id="hpAmt" min="50" max="250" step="10" value="100"></label><label>떨어지는 속도 <b id="hpSpdV">100%</b><input type="range" id="hpSpd" min="50" max="200" step="10" value="100"></label><div class="hp-ev"></div></div></div><canvas id="fx"></canvas><div id="toast"></div>
+<div id="hostPad" hidden><div class="hp-h"><b>진행자 조종판</b><span id="hpState"></span><button class="btn sm" id="hpReset" type="button">기본값</button><button class="btn sm" id="hpFold" type="button">접기</button></div><div class="hp-b"><label>비의 양 <b id="hpAmtV">100%</b><input type="range" id="hpAmt" min="50" max="300" step="10" value="100"></label><label>떨어지는 속도 <b id="hpSpdV">100%</b><input type="range" id="hpSpd" min="50" max="250" step="10" value="100"></label><div class="hp-ev"></div></div></div><canvas id="fx"></canvas><div id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1646,7 +1673,7 @@ function spawn(now){
   let text=gold?rnd(GOLD):rnd(pool),tries=0; while(G.words.some(w=>w.text===text)&&tries++<8)text=rnd(pool);
   const d=document.createElement('div');d.className='wd '+(gold?'gold':'c'+(1+Math.floor(Math.random()*3)));d.textContent=text;stage.appendChild(d);
   const maxX=stage.clientWidth-d.offsetWidth-14, x=10+Math.random()*Math.max(10,maxX-10);
-  const w={el:d,text,x,y:44,gold,ph:Math.random()*6,bonus:!gold&&G.tg&&fxOn('gold'),v:(34+lvl*12+Math.random()*16)*(gold?1.15:1)*(stage.clientHeight/520)};
+  const w={el:d,text,x,y:44,gold,ph:Math.random()*6,bonus:!gold&&tgOn()&&fxOn('gold'),v:(34+lvl*12+Math.random()*16)*(gold?1.15:1)*(stage.clientHeight/520)};
   if(w.bonus)d.classList.add('bonus');G.words.push(w);d.style.transform=`translate3d(${x}px,${w.y}px,0)`;
   G.spawnAt=now+Math.max(620,1550-lvl*190)*(0.8+Math.random()*.4)/ctlAmt();
 }
@@ -1678,7 +1705,7 @@ function miss(w){kill(w,0);G.miss=(G.miss||0)+1;G.combo=0;G.gauge=Math.max(0,G.g
 function loop(now){
   if(!G.run)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
   const left=Math.max(0,G.dur-(now-G.t0)/1000);$('#hTime').textContent=Math.ceil(left);
-  if(now>=G.spawnAt&&G.words.length<ctlMax())spawn(now);
+  if(now>=G.spawnAt&&G.words.length<ctlMax()){spawn(now);if(ctlAmt()>=2&&Math.random()<.55&&G.words.length<ctlMax())spawn(now)}
   const floor=stage.clientHeight-86-34;
   const kv=ctlSpd();for(const w of [...G.words]){w.y+=w.v*dt*kv;w.el.style.transform=`translate3d(${w.x+ctlSway(w,now)}px,${w.y}px,0)${ctlRot()}`;ctlFog(w,floor);if(w.y>=floor){miss(w);if(!G.run)return}}
   if(left<=0){end('time');return}
@@ -1900,13 +1927,13 @@ const EV={
   sweep:{b:'싹쓸이',t:'싹쓸이 찬스!',s:'화면의 비를 모두 걷었습니다',d:0,c:'#7CF0C5'}
 };
 const fxOn=n=>(CTL.fx[n]||0)>performance.now();
-const tgOn=()=>G.run&&!!G.tg;
-const ctlAmt=()=>tgOn()?(CTL.amt/100)*(fxOn('rainx')?2:1):1;
-const ctlMax=()=>Math.min(18,Math.max(5,Math.round(9*ctlAmt())));
-const ctlSpd=()=>tgOn()?(CTL.spd/100)*(fxOn('slow')?.38:1)*(fxOn('wind')?1.2:1):1;
+const tgOn=()=>G.run&&(!!G.tg||HOSTMODE);   // 함께 하기 판, 그리고 진행자 자신의 혼자 연습
+const ctlAmt=()=>tgOn()?(CTL.amt/100)*(fxOn('rainx')?2.6:1):1;
+const ctlMax=()=>Math.min(26,Math.max(3,Math.round(9*ctlAmt())));
+const ctlSpd=()=>tgOn()?(CTL.spd/100)*(fxOn('slow')?.28:1)*(fxOn('wind')?1.25:1):1;
 const ctlRot=()=>tgOn()&&fxOn('flip')?' rotate(180deg)':'';
-const ctlSway=(w,now)=>tgOn()&&fxOn('wind')?Math.sin(now/260+(w.ph||0))*30:0;
-function ctlFog(w,floor){if(!CTL.fogOn)return;const k=Math.max(0,1-w.y/(floor*.6));w.el.style.filter=k>.03?`blur(${(k*7).toFixed(1)}px)`:'';w.el.style.opacity=k>.03?(1-k*.45).toFixed(2):''}
+const ctlSway=(w,now)=>tgOn()&&fxOn('wind')?Math.sin(now/240+(w.ph||0))*72+Math.sin(now/85+(w.ph||0)*2)*9:0;
+function ctlFog(w,floor){if(!CTL.fogOn)return;const k=Math.max(0,1-w.y/(floor*.72));w.el.style.filter=k>.03?`blur(${(k*11).toFixed(1)}px)`:'';w.el.style.opacity=k>.03?(1-k*.6).toFixed(2):''}
 /* 효과음 */
 let SNZ=null;
 function sAc(){try{G.ac=G.ac||new (window.AudioContext||window.webkitAudioContext)();if(G.ac.state==='suspended')G.ac.resume();return G.ac}catch(e){return null}}
@@ -1927,11 +1954,18 @@ const EVSND={
 };
 /* 화면 효과 */
 function evParts(cls,n,life,css){const fx=$('#evFx');for(let i=0;i<n;i++){const p=document.createElement('i');p.className=cls;p.style.cssText=css(i);fx.appendChild(p);setTimeout(()=>p.remove(),life)}}
+function evShake(p,ms){try{const k=[];for(let i=0;i<10;i++)k.push({transform:`translate(${(Math.random()*2-1)*p}px,${(Math.random()*2-1)*p}px)`});k.push({transform:'translate(0,0)'});stage.animate(k,{duration:ms||520})}catch(e){}}
+function evFlash(c){const f=document.createElement('i');f.className='fl';f.style.background=c;$('#evFx').appendChild(f);setTimeout(()=>f.remove(),700)}
 function evVisual(name,d){
-  const fx=$('#evFx');fx.className='evfx fx-'+name;fx.dataset.n=name;const R=Math.random;
+  const fx=$('#evFx');fx.className='evfx fx-'+name;fx.dataset.n=name;const R=Math.random;evFlash(EV[name].c);
+  if(name==='rainx'){evShake(12,700);evParts('rd',46,d*1000,i=>`left:${R()*100}%;height:${40+R()*90}px;animation-duration:${.28+R()*.3}s;animation-delay:${R()*.6}s`)}
+  if(name==='boss')evShake(9,600);
+  if(name==='sweep')evShake(6,400);
+  if(name==='slow')evParts('rg',3,d*1000,i=>`animation-delay:${i*.9}s`);
+  if(name==='fog')evParts('fg',5,d*1000,i=>`top:${-6+i*13}%;animation-duration:${5+R()*4}s;animation-delay:${-R()*4}s`);
   if(name==='rainx'){fx.animate([{background:'rgba(255,255,255,.85)'},{background:'rgba(255,255,255,0)'},{background:'rgba(255,255,255,.6)'},{background:'rgba(255,255,255,0)'}],{duration:700})}
-  if(name==='wind')evParts('wl',14,d*1000,i=>`top:${8+R()*78}%;width:${60+R()*140}px;animation-duration:${.7+R()*.9}s;animation-delay:${R()*1.2}s`);
-  if(name==='gold')evParts('sp',26,d*1000,i=>`left:${R()*96}%;top:${R()*80}%;animation-delay:${R()*1.6}s;scale:${.6+R()}`);
+  if(name==='wind')evParts('wl',30,d*1000,i=>`top:${8+R()*78}%;width:${60+R()*140}px;animation-duration:${.7+R()*.9}s;animation-delay:${R()*1.2}s`);
+  if(name==='gold')evParts('sp',44,d*1000,i=>`left:${R()*96}%;top:${R()*80}%;animation-delay:${R()*1.6}s;scale:${.6+R()}`);
   if(name==='coffee')evParts('st',9,2200,i=>`left:${22+R()*56}%;animation-delay:${R()*.5}s`);
   if(name==='sweep'){const b=document.createElement('i');b.className='sw';fx.appendChild(b);setTimeout(()=>b.remove(),800)}
   if(name==='flip')stage.animate([{transform:'rotateX(0)'},{transform:'rotateX(360deg)'}],{duration:650,easing:'ease-in-out'});
@@ -1955,26 +1989,34 @@ function bossSpawn(){
 }
 function evFire(name){
   const e=EV[name];if(!e)return;
-  const play=tgOn()&&G.tg===TG.round.no;
+  const play=G.run&&(G.tg?G.tg===TG.round.no:HOSTMODE);
   if(!(play||HOSTMODE&&tgPhase()==='run'))return;
   evBanner(e);try{EVSND[name]()}catch(_){}
   if(e.d){CTL.fx[name]=performance.now()+e.d*1000;stage.classList.add('ev-'+name);clearTimeout(CTL.to[name]);CTL.to[name]=setTimeout(()=>evEnd(name),e.d*1000);evChip(name)}
   evVisual(name,e.d||2.5);
   if(!play)return;
   if(name==='fog')CTL.fogOn=true;
+  if(name==='rainx')for(let i=0;i<5;i++)setTimeout(()=>{if(G.run&&G.words.length<ctlMax())spawn(performance.now())},i*140);
+  if(name==='gold')G.words.forEach(w=>{if(!w.gold&&!w.boss){w.bonus=true;w.el.classList.add('bonus')}});
   if(name==='boss')bossSpawn();
-  if(name==='coffee'){G.gauge=Math.min(100,G.gauge+30);hud();popText(stage.clientWidth/2-50,84,'게이지 +30')}
+  if(name==='coffee'){G.gauge=Math.min(100,G.gauge+30);hud();popText(stage.clientWidth/2-50,84,'게이지 +30');try{$('.gauge').animate([{transform:'scale(1)'},{transform:'scale(1.06,1.9)'},{transform:'scale(1)'}],{duration:600})}catch(e){}}
   if(name==='sweep'){[...G.words].forEach(o=>{const p=o.text.replace(/\s/g,'').length*20;G.score+=p;G.hit++;kill(o,p)});hud()}
 }
 function ctlChip(pulse){
   const c=$('#ctlChip'),show=tgOn()&&(CTL.amt!==100||CTL.spd!==100);c.hidden=!show;
   if(show){c.innerHTML=`<i>비</i><b>${CTL.amt}%</b><i>속도</i><b>${CTL.spd}%</b>`;if(pulse){c.classList.remove('pu');void c.offsetWidth;c.classList.add('pu')}}
 }
+function ctlNote(up){
+  if(!tgOn())return;
+  beep(up?880:440,.09,'triangle',.1);setTimeout(()=>beep(up?1175:330,.12,'triangle',.1),90);
+  const b=$('#evBan');b.style.setProperty('--c',up?'#FF8C3A':'#8FCDF2');b.innerHTML=`<small>${up?'더 세게!':'조금 살살'}</small><b>비 ${CTL.amt}% · 속도 ${CTL.spd}%</b>`;b.className='evban';void b.offsetWidth;b.className='evban mini';
+  if(up){evShake(5,300);for(let i=0;i<2;i++)setTimeout(()=>{if(G.run&&G.words.length<ctlMax())spawn(performance.now())},i*160)}
+}
 function ctlTake(c){
   if(CTL.evn<0){CTL.evn=c.evn;CTL.amt=c.amt;CTL.spd=c.spd;ctlChip();return}
   if(c.amt!==CTL.amt||c.spd!==CTL.spd){
     const up=c.amt+c.spd>CTL.amt+CTL.spd;CTL.amt=c.amt;CTL.spd=c.spd;ctlChip(true);
-    if(tgOn()){beep(up?880:440,.08,'triangle',.07);setTimeout(()=>beep(up?1175:330,.1,'triangle',.07),90);popText(stage.clientWidth/2-80,92,`비 ${c.amt}% · 속도 ${c.spd}%`)}
+    ctlNote(up)
   }
   if(c.evn>CTL.evn){CTL.evn=c.evn;const ms=c.evat-TG.off-Date.now();if(ms>-4000&&EV[c.ev]){if(ms>700&&(tgOn()||HOSTMODE&&tgPhase()==='run')){evBanner(EV[c.ev],true);beep(660,.06,'square',.04)}setTimeout(()=>evFire(c.ev),Math.max(0,ms))}}
 }
@@ -1982,19 +2024,21 @@ function ctlTake(c){
 function ctlPaint(){
   ctlChip();
   const pad=$('#hostPad'),vis=HOSTMODE&&!document.hidden&&(gameVis()||$('#board').classList.contains('on'));pad.hidden=!vis;if(!vis)return;
-  const ph=tgPhase();if(CTL.foldUser==null){const f=!(ph==='run'||ph==='count');pad.classList.toggle('fold',f);$('#hpFold').textContent=f?'펼치기':'접기'}
-  $('#hpState').textContent=ph==='run'?'게임 중 · 이벤트를 눌러 보세요':ph==='count'?'곧 출발합니다':'게임이 시작되면 이벤트를 쓸 수 있어요';
-  $$('#hostPad .hp-ev button').forEach(b=>b.disabled=ph!=='run'||Date.now()<CTL.cool);
+  const ph=tgPhase(),solo=HOSTMODE&&G.run&&!G.tg;pad.classList.toggle('top',G.run);if(CTL.foldUser==null){const f=!(ph==='run'||ph==='count'||solo);pad.classList.toggle('fold',f);$('#hpFold').textContent=f?'펼치기':'접기'}
+  $('#hpState').textContent=solo?'혼자 연습 중 · 내 화면에 바로 적용됩니다':ph==='run'?'게임 중 · 이벤트를 눌러 보세요':ph==='count'?'곧 출발합니다':'게임이 시작되면 이벤트를 쓸 수 있어요';
+  $$('#hostPad .hp-ev button').forEach(b=>b.disabled=!(ph==='run'||solo)||Date.now()<CTL.cool);
   if(!CTL.drag){$('#hpAmt').value=CTL.amt;$('#hpSpd').value=CTL.spd}
   $('#hpAmtV').textContent=$('#hpAmt').value+'%';$('#hpSpdV').textContent=$('#hpSpd').value+'%';
 }
 async function ctlSend(o){const j=await tgCall({op:'ctl',k:HOSTK,...o});if(j&&j.err==='auth'){toast('진행자 비밀번호를 다시 입력해 주세요');hostOff()}else if(!j)toast('서버에 연결하지 못했어요');CTL.drag=false;return j}
 $('#hostPad .hp-ev').innerHTML=Object.keys(EV).map(k=>`<button type="button" data-ev="${k}" style="--c:${EV[k].c}">${EV[k].b}</button>`).join('')+'<button type="button" data-ev="?" style="--c:#fff">랜덤</button>';
 $$('#hostPad .hp-ev button').forEach(b=>b.onclick=async()=>{
-  if(tgPhase()!=='run')return;let k=b.dataset.ev;if(k==='?')k=rnd(Object.keys(EV));
-  CTL.cool=Date.now()+3500;ctlPaint();const j=await ctlSend({ev:k});if(j&&j.ok)toast(`${EV[k].b}: 잠시 뒤 모두의 화면에서 발동합니다`)});
-['#hpAmt','#hpSpd'].forEach(s=>{const r=$(s);r.addEventListener('input',()=>{CTL.drag=true;$('#hpAmtV').textContent=$('#hpAmt').value+'%';$('#hpSpdV').textContent=$('#hpSpd').value+'%'});r.addEventListener('change',()=>ctlSend({amt:+$('#hpAmt').value,spd:+$('#hpSpd').value}))});
-$('#hpReset').onclick=()=>{$('#hpAmt').value=100;$('#hpSpd').value=100;ctlSend({amt:100,spd:100})};
+  const solo=HOSTMODE&&G.run&&!G.tg;if(tgPhase()!=='run'&&!solo)return;let k=b.dataset.ev;if(k==='?')k=rnd(Object.keys(EV));
+  if(solo){CTL.cool=Date.now()+900;ctlPaint();evFire(k);return}
+  CTL.cool=Date.now()+3000;ctlPaint();const j=await ctlSend({ev:k});if(j&&j.ok)toast(`${EV[k].b}: 잠시 뒤 모두의 화면에서 발동합니다`)});
+['#hpAmt','#hpSpd'].forEach(s=>{const r=$(s);r.addEventListener('input',()=>{CTL.drag=true;$('#hpAmtV').textContent=$('#hpAmt').value+'%';$('#hpSpdV').textContent=$('#hpSpd').value+'%'});r.addEventListener('change',()=>ctlLocal(+$('#hpAmt').value,+$('#hpSpd').value))});
+function ctlLocal(a,sp){const up=a+sp>CTL.amt+CTL.spd,ch=a!==CTL.amt||sp!==CTL.spd;CTL.amt=a;CTL.spd=sp;ctlChip(true);if(ch)ctlNote(up);ctlSend({amt:a,spd:sp})}   // 진행자 화면에는 기다리지 않고 바로 적용
+$('#hpReset').onclick=()=>{$('#hpAmt').value=100;$('#hpSpd').value=100;ctlLocal(100,100)};
 $('#hpFold').onclick=e=>{const f=$('#hostPad').classList.toggle('fold');CTL.foldUser=f;e.currentTarget.textContent=f?'펼치기':'접기'};
 $('#hostPad').addEventListener('keydown',e=>e.stopPropagation());
 
