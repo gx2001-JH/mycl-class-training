@@ -1635,8 +1635,8 @@ function paintRank(players,plays){
   if(run&&ME){const me=list.find(r=>r.name===ME);if(me){me.now=G.score;if(G.score>me.score){me.score=G.score;me.live=1}}else list.push({name:ME,score:G.score,live:1,plays:0});list.sort((a,b)=>b.score-a.score)}
   const sub=r=>r.live?'<em>지금 도전 중</em>':(r.now!=null?`<em>이번 판 ${(+r.now).toLocaleString()}점</em> · 최고 기록 유지`:`최고 기록 · ${r.plays||1}번 도전`);
   const row=(r,i)=>`<li class="${ME&&r.name===ME?'me':''}${r.live?' live':''}"><span class="n">${i+1}</span><span class="nm2">${esc(r.name)}<small>${sub(r)}</small></span><span class="sc">${(+r.score).toLocaleString()}</span></li>`;
-  $('#rList').innerHTML=list.length?list.slice(0,14).map(row).join(''):'<span class="empty">아직 기록이 없어요.<br>첫 번째 주인공이 되어 보세요!</span>';
-  if($('#board').classList.contains('on')){$('#bList').innerHTML=list.slice(0,10).map((r,i)=>`<li><span class="n">${i+1}</span><span>${esc(r.name)}</span><span class="sc">${(+r.score).toLocaleString()}</span></li>`).join('')||'<li style="grid-template-columns:1fr;text-align:center">아직 기록이 없어요</li>';$('#bInfo').textContent=(ONLINE?'모두와 공유되는 최고 기록':'이 기기 랭킹')+(players?` · 참가 ${players}명`:'')+` · 방 코드 ${SESS}`}
+  setH($('#rList'),list.length?list.slice(0,14).map(row).join(''):'<span class="empty">아직 기록이 없어요.<br>첫 번째 주인공이 되어 보세요!</span>');
+  if($('#board').classList.contains('on')){setH($('#bList'),list.slice(0,10).map((r,i)=>`<li><span class="n">${i+1}</span><span>${esc(r.name)}</span><span class="sc">${(+r.score).toLocaleString()}</span></li>`).join('')||'<li style="grid-template-columns:1fr;text-align:center">아직 기록이 없어요</li>');$('#bInfo').textContent=(ONLINE?'모두와 공유되는 최고 기록':'이 기기 랭킹')+(players?` · 참가 ${players}명`:'')+` · 방 코드 ${SESS}`}
 }
 async function sendScore(o){
   let rank=null;
@@ -1737,7 +1737,7 @@ stage.addEventListener('click',()=>{if(G.run)typer.focus()});
 
 /* ---------- 함께 하기 (모두 같은 순간에 출발 · 점수 실시간) ---------- */
 const gameVis=()=>{const r=$('#game').getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-60};
-const setH=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
+function setH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}   // 내용이 같으면 다시 그리지 않는다(다시 그리면 등장 효과가 매번 되풀이되어 깜빡임)
 const sNow=()=>Date.now()+TG.off;
 function tgPhase(){const r=TG.round;if(!r.no)return 'idle';const n=sNow();return n<r.start_at?'count':n<r.start_at+r.dur*1000?'run':'done'}
 function tgTake(j,t0,t1){
