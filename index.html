@@ -1425,11 +1425,12 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 <div id="board"><button class="btn sm bx" id="boardX" type="button" style="color:var(--ink)">닫기 ✕</button><h2><em>마이클 산성비</em> 랭킹</h2><p class="info" id="bInfo"></p><div class="evban bev" id="bEv"></div><button class="btn ye" id="hostBtn3" type="button" hidden style="color:var(--ink);align-self:center;margin:0 auto 10px">모두 함께 시작 ▶</button><button class="btn sm musBtn" type="button" hidden style="color:var(--ink);position:absolute;right:120px;top:18px">♪ 음악 켬</button><ol id="bList"></ol><img class="bc" src="char-red_cover.png" alt=""></div>
 <div id="vm"><div class="vb"><span id="vmT"></span><a class="btn sm" id="vmNew" target="_blank" rel="noopener" style="color:var(--ink)">새 탭에서 열기 ↗</a><button class="btn sm" id="vmX" type="button" style="color:var(--ink)">닫기 ✕</button></div><div class="fr"><iframe id="vmF" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div></div>
 <div id="hostPad" hidden><div class="hp-h"><b>진행자 조종판</b><span id="hpState"></span><button class="btn sm" id="hpReset" type="button">기본값</button><button class="btn sm" id="hpFold" type="button">접기</button></div><div class="hp-b"><label>비의 양 <b id="hpAmtV">100%</b><input type="range" id="hpAmt" min="50" max="300" step="10" value="100"></label><label>떨어지는 속도 <b id="hpSpdV">100%</b><input type="range" id="hpSpd" min="50" max="250" step="10" value="100"></label><div class="hp-ev"></div></div></div><style id="qrcss">
-.qrchip{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:14.5px;line-height:1;color:#1E1E1E;background:#fff;border:2px solid #1E1E1E;border-radius:12px;padding:3px 12px 3px 4px;box-shadow:2px 2px 0 #1E1E1E;cursor:pointer;white-space:nowrap;transition:.12s}
-.qrchip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #1E1E1E;background:#FFF6CC}
-.qrchip svg{width:32px;height:32px;display:block;border-radius:5px}
-@media (max-width:1499px){header.top .qrchip.auto span{display:none}header.top .qrchip.auto{padding:3px 4px}}
-@media (max-width:700px){.qrchip span{display:none}.qrchip{padding:3px 4px}}
+.qrchip{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:13px;line-height:1;color:rgba(30,30,30,.62);background:transparent;border:1px solid rgba(30,30,30,.16);border-radius:10px;padding:3px 10px 3px 3px;box-shadow:none;cursor:pointer;white-space:nowrap;transition:.15s}
+.qrchip:hover{color:#1E1E1E;background:rgba(255,255,255,.7);border-color:rgba(30,30,30,.4)}
+.qrchip svg{width:26px;height:26px;display:block;border-radius:4px;opacity:.8}
+.qrchip:hover svg{opacity:1}
+@media (max-width:1499px){header.top .qrchip.auto span{display:none}header.top .qrchip.auto{padding:3px}}
+@media (max-width:700px){.qrchip span{display:none}.qrchip{padding:3px}}
 @media (min-width:1500px){header.top .brand span{display:none}}   /* 2부 머리글: 주소가 들어갈 자리를 낸다 */
 /* 크게 보기 */
 #qrBig{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,22px);overflow:hidden;cursor:zoom-out;color:#fff;

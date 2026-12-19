@@ -2101,11 +2101,12 @@ btn.addEventListener('click',()=>{if(busy)return;busy=true;slot.classList.remove
 })();
 </script>
 <style id="qrcss">
-.qrchip{flex:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:14.5px;line-height:1;color:#1E1E1E;background:#fff;border:2px solid #1E1E1E;border-radius:12px;padding:3px 12px 3px 4px;box-shadow:2px 2px 0 #1E1E1E;cursor:pointer;white-space:nowrap;transition:.12s}
-.qrchip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #1E1E1E;background:#FFF6CC}
-.qrchip svg{width:32px;height:32px;display:block;border-radius:5px}
-@media (max-width:1499px){header.top .qrchip.auto span{display:none}header.top .qrchip.auto{padding:3px 4px}}
-@media (max-width:700px){.qrchip span{display:none}.qrchip{padding:3px 4px}}
+.qrchip{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:13px;line-height:1;color:rgba(30,30,30,.62);background:transparent;border:1px solid rgba(30,30,30,.16);border-radius:10px;padding:3px 10px 3px 3px;box-shadow:none;cursor:pointer;white-space:nowrap;transition:.15s}
+.qrchip:hover{color:#1E1E1E;background:rgba(255,255,255,.7);border-color:rgba(30,30,30,.4)}
+.qrchip svg{width:26px;height:26px;display:block;border-radius:4px;opacity:.8}
+.qrchip:hover svg{opacity:1}
+@media (max-width:1499px){header.top .qrchip.auto span{display:none}header.top .qrchip.auto{padding:3px}}
+@media (max-width:700px){.qrchip span{display:none}.qrchip{padding:3px}}
 @media (min-width:1500px){header.top .brand span{display:none}}   /* 2부 머리글: 주소가 들어갈 자리를 낸다 */
 /* 크게 보기 */
 #qrBig{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,22px);overflow:hidden;cursor:zoom-out;color:#fff;
