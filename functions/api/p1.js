@@ -9,6 +9,7 @@ async function init(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS i_scores ON scores(sess, score DESC)"),
     db.prepare("CREATE TABLE IF NOT EXISTS likes(sess TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(sess, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS rounds(sess TEXT PRIMARY KEY, no INTEGER NOT NULL DEFAULT 0, start_at INTEGER NOT NULL DEFAULT 0, dur INTEGER NOT NULL DEFAULT 60)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS ctl(sess TEXT PRIMARY KEY, amt INTEGER NOT NULL DEFAULT 100, spd INTEGER NOT NULL DEFAULT 100, ev TEXT NOT NULL DEFAULT '', evn INTEGER NOT NULL DEFAULT 0, evat INTEGER NOT NULL DEFAULT 0)"),
     db.prepare("CREATE TABLE IF NOT EXISTS live(sess TEXT NOT NULL, name TEXT NOT NULL, no INTEGER NOT NULL DEFAULT 0, score INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL, PRIMARY KEY(sess, name))")
   ]);
   ready = true;
@@ -19,20 +20,22 @@ const TC = new Map(), FC = new Map();
 async function together(db, sess, fresh) {
   const now = Date.now(), c = TC.get(sess);
   if (!fresh && c && now - c.t < 1500) return { ...c.v, now };
-  const [rd, lv] = await db.batch([
+  const [rd, lv, ct] = await db.batch([
     db.prepare("SELECT no, start_at, dur FROM rounds WHERE sess=?1").bind(sess),
-    db.prepare("SELECT name, no, score, done, ts FROM live WHERE sess=?1 AND ts > ?2 ORDER BY score DESC LIMIT 120").bind(sess, now - 180000)
+    db.prepare("SELECT name, no, score, done, ts FROM live WHERE sess=?1 AND ts > ?2 ORDER BY score DESC LIMIT 120").bind(sess, now - 180000),
+    db.prepare("SELECT amt, spd, ev, evn, evat FROM ctl WHERE sess=?1").bind(sess)
   ]);
   const round = rd.results[0] || { no: 0, start_at: 0, dur: 60 };
   const live = lv.results.map(r => ({ name: r.name, no: r.no, score: r.score, done: r.done, on: r.ts > now - 40000 ? 1 : 0 }));
   // 인원이 많을수록 각자 덜 자주 묻게 한다(모두 합쳐 1초에 10번 안팎)
   const n = live.filter(r => r.on).length;
-  const v = { round, live, iv: Math.max(2500, Math.min(12000, n * 100)) };
+  const v = { round, live, iv: Math.max(2500, Math.min(12000, n * 100)), ctl: ct.results[0] || { amt: 100, spd: 100, ev: '', evn: 0, evat: 0 } };
   if (TC.size > 200) TC.clear();
   TC.set(sess, { t: now, v });
   return { ...v, now };
 }
 // 진행자 비밀번호: Pages 환경 변수 HOST_PW 가 있으면 그 값, 없으면 기본값
+const EVS = ['rainx', 'wind', 'slow', 'gold', 'fog', 'flip', 'boss', 'coffee', 'sweep'];
 const hostOk = (b, env) => String(b.k == null ? '' : b.k) === String(env.HOST_PW || '1234');
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return J({ ok: false, err: 'no-db' }, 503);
@@ -69,6 +72,16 @@ export async function onRequestPost({ request, env }) {
       return J({ ok: true, n: r?.n || 1 });
     }
     if (b.op === 'host') return J({ ok: hostOk(b, env) });
+    if (b.op === 'ctl') {   // 진행자 조종: 비의 양 · 속도 · 이벤트
+      if (!hostOk(b, env)) return J({ ok: false, err: 'auth' }, 403);
+      const cur = await together(env.DB, sess, true), c = cur.ctl, now = Date.now();
+      const cl = (x, lo, hi, d) => { x = Math.round(Number(x)); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d; };
+      const amt = b.amt == null ? c.amt : cl(b.amt, 40, 300, 100), spd = b.spd == null ? c.spd : cl(b.spd, 40, 250, 100);
+      const ev = EVS.includes(b.ev) ? b.ev : null;
+      await env.DB.prepare("INSERT INTO ctl(sess, amt, spd, ev, evn, evat) VALUES(?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(sess) DO UPDATE SET amt = excluded.amt, spd = excluded.spd, ev = excluded.ev, evn = excluded.evn, evat = excluded.evat")
+        .bind(sess, amt, spd, ev || c.ev, ev ? c.evn + 1 : c.evn, ev ? now + Math.round(cur.iv * 1.2) + 2500 : c.evat).run();
+      return J({ ok: true, ...(await together(env.DB, sess, true)) });
+    }
     if (b.op === 'start') {
       if (!hostOk(b, env)) return J({ ok: false, err: 'auth' }, 403);
       const now = Date.now();
