@@ -747,19 +747,22 @@ footer .f-ch{height:230px;max-width:none;margin-bottom:-4px;filter:drop-shadow(6
 .pfs:has(.pf:nth-child(4)) span.lg{max-height:clamp(64px,11.5vh,150px)}
 /* ===== 첫 화면 투표 ===== */
 .hero .hfoot{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
-.hero .vote{position:relative;flex:0 1 auto;min-width:0;padding:9px 12px 10px;border-radius:16px;background:rgba(10,62,56,.92);border:1.5px solid rgba(255,255,255,.2)}
+.hero .vote{position:relative;flex:0 1 auto;min-width:0;padding:10px 13px 11px;border-radius:18px;background:rgba(8,56,50,.94);border:2px solid #2EF2C0;box-shadow:0 0 0 5px rgba(46,242,192,.13),0 0 26px rgba(46,242,192,.5),inset 0 0 18px rgba(46,242,192,.1);animation:vglow 2.4s ease-in-out infinite}
+@keyframes vglow{0%,100%{box-shadow:0 0 0 5px rgba(46,242,192,.13),0 0 22px rgba(46,242,192,.42),inset 0 0 18px rgba(46,242,192,.1)}50%{box-shadow:0 0 0 8px rgba(46,242,192,.2),0 0 44px rgba(46,242,192,.78),inset 0 0 22px rgba(46,242,192,.16)}}
+.hero .vote.voted{animation:none}
+@media (prefers-reduced-motion:reduce){.hero .vote{animation:none}}
 .vote .vh{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;white-space:nowrap}
-.vote .vh b{font-size:14.5px;font-weight:800;color:#fff}
-.vote .vh span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.62)}
-.vote #vReset{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:rgba(255,255,255,.45);background:none;border:0;padding:0 2px;cursor:pointer}
+.vote .vh b{font-size:15.5px;font-weight:800;color:#fff;text-shadow:0 0 12px rgba(46,242,192,.75)}
+.vote .vh span{font-size:13px;font-weight:700;color:#2EF2C0}
+.vote #vReset{margin-left:auto;font:inherit;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);background:none;border:0;padding:0 2px;cursor:pointer}
 .vote #vReset:hover{color:#FFD54F}
 .vote .vo{display:flex;gap:7px}
-.vote .vo button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;line-height:1;color:#fff;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.38);border-radius:999px;padding:8px 12px 8px 14px;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s,transform .12s}
-.vote .vo button:hover{border-color:#FFD54F;transform:translateY(-1px)}
-.vote .vo button i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(46,242,192,.24);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.vote .vo button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;line-height:1;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:8px 12px 8px 14px;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s,transform .12s}
+.vote .vo button:hover{border-color:#FFD54F;transform:translateY(-1px);box-shadow:0 0 16px rgba(255,213,79,.65)}
+.vote .vo button i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(46,242,192,.38);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .vote .vo button span,.vote .vo button b{position:relative}
-.vote .vo button b{min-width:1.3em;text-align:center;font-weight:800;font-size:13px;padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.16)}
-.vote .vo button.on{background:#FFD54F;border-color:#1E1E1E;color:#1E1E1E;box-shadow:2px 2px 0 #1E1E1E}
+.vote .vo button b{min-width:1.3em;text-align:center;font-weight:800;font-size:13px;padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.24)}
+.vote .vo button.on{background:#FFD54F;border-color:#1E1E1E;color:#1E1E1E;box-shadow:2px 2px 0 #1E1E1E,0 0 18px rgba(255,213,79,.7)}
 .vote .vo button.on i{background:rgba(255,255,255,.45)}
 .vote .vo button.on b{background:#1E1E1E;color:#FFD54F}
 .vote .vo button.vbump b{animation:vpop .45s cubic-bezier(.2,1.6,.4,1)}
@@ -2194,7 +2197,7 @@ $('#hostPad').addEventListener('keydown',e=>e.stopPropagation());
 {const box=$('#vote');if(box){const KEY='p1poll_'+SESS;let P={a:0,b:0,c:0,ep:0},mine=null,busy=false,t0=Date.now(),seen=true,tk=0,first=true;
  try{mine=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  const save=()=>{try{mine?localStorage.setItem(KEY,JSON.stringify(mine)):localStorage.removeItem(KEY)}catch(e){}};
- const paint=()=>{if(mine&&mine.ep!==P.ep){mine=null;save()}const tot=P.a+P.b+P.c;$('#vTot').textContent=tot?tot+'명 참여':'눌러서 알려 주세요';
+ const paint=()=>{if(mine&&mine.ep!==P.ep){mine=null;save()}const tot=P.a+P.b+P.c;box.classList.toggle('voted',!!mine);$('#vTot').textContent=tot?tot+'명 참여':'눌러서 알려 주세요';
   box.querySelectorAll('.vo button').forEach(b=>{const k=b.dataset.v,n=P[k]||0,nb=b.querySelector('b'),on=!!mine&&mine.v===k;
    if(nb.textContent!==String(n)){nb.textContent=n;if(!first){b.classList.remove('vbump');void b.offsetWidth;b.classList.add('vbump')}}
    b.querySelector('i').style.width=(tot?n/tot*100:0)+'%';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});first=false};
